@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freelance Hub | Professional Services</title>
+<meta name="description" content="Professional creative, academic, administrative and business support services.">
+<style>
+:root {
+  --navy:#142b49;
+  --blue:#254b73;
+  --silver:#e8edf3;
+  --white:#fff;
+  --text:#27364a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;color:var(--text);line-height:1.7;background:#fff}
+a{text-decoration:none;color:inherit}
+header{background:white;position:sticky;top:0;z-index:10;border-bottom:1px solid #e5eaf0}
+nav{max-width:1150px;margin:auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:800;color:var(--navy)}
+.logo span{color:#7894b2}
+.navlinks{display:flex;gap:25px;font-size:14px;font-weight:600}
+.navlinks a:hover{color:#6688ae}
+.btn{display:inline-block;background:var(--navy);color:white;padding:13px 25px;border-radius:30px;font-weight:bold;border:0;cursor:pointer}
+.btn:hover{background:var(--blue)}
+.hero{background:linear-gradient(125deg,#10233c,#315579);color:white;padding:100px 22px}
+.hero-inner{max-width:1100px;margin:auto}
+.eyebrow{text-transform:uppercase;letter-spacing:3px;font-size:12px;color:#c4d6e8;font-weight:bold}
+h1{font-size:clamp(38px,6vw,65px);line-height:1.12;margin:20px 0}
+.hero p{max-width:620px;color:#e0e9f2;font-size:18px;margin-bottom:30px}
+.btn-light{background:white;color:var(--navy);margin-left:10px}
+section{padding:75px 22px}
+.container{max-width:1100px;margin:auto}
+.section-title{text-align:center;margin-bottom:38px}
+.section-title h2{font-size:34px;color:var(--navy)}
+.section-title p{color:#758296;margin-top:8px}
+.services{background:#f5f7fa}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:white;border:1px solid #e4e9ef;border-radius:16px;padding:27px;transition:.2s}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 28px #142b4915}
+.card .number{color:#829bb5;font-weight:bold;font-size:13px}
+.card h3{color:var(--navy);margin:10px 0}
+.card p{font-size:14px;color:#6c7888}
+.icon{font-size:30px}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.sample{background:var(--silver);border-radius:13px;min-height:155px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--navy);font-weight:bold}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.step{padding:20px}
+.step strong{display:inline-flex;width:48px;height:48px;border-radius:50%;background:var(--navy);color:white;align-items:center;justify-content:center;font-size:20px}
+.step h3{margin:13px 0;color:var(--navy)}
+.feedback{background:#f5f7fa}
+.quote{background:white;border-radius:15px;padding:25px;border:1px solid #e4e9ef}
+.quote p{font-style:italic}
+.quote strong{display:block;margin-top:15px;color:var(--navy)}
+.contact{background:var(--navy);color:white}
+.contact .section-title h2{color:white}
+.contact .section-title p{color:#d0dbea}
+form{max-width:700px;margin:auto;background:white;color:var(--text);padding:30px;border-radius:16px}
+label{display:block;font-weight:bold;font-size:14px;margin:13px 0 5px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #d7dee7;border-radius:8px;font:inherit}
+textarea{min-height:120px;resize:vertical}
+form button{margin-top:20px;width:100%}
+footer{background:#0b1a2b;color:#c5d0dc;text-align:center;padding:28px;font-size:13px}
+@media(max-width:800px){
+ .navlinks{display:none}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .steps{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:520px){
+ .cards,.portfolio-grid{grid-template-columns:1fr}
+ .hero{padding:75px 22px}
+ .btn-light{margin:12px 0 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+<nav>
+<a class="logo" href="#">FREELANCE<span>HUB.</span></a>
+<div class="navlinks">
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#portfolio">Portfolio</a>
+<a href="#process">How It Works</a>
+<a href="#contact">Contact</a>
+</div>
+<a class="btn" href="#contact">Hire Us</a>
+</nav>
+</header>
+
+<main>
+<div class="hero" id="home">
+<div class="hero-inner">
+<div class="eyebrow">Your ideas. Our expertise.</div>
+<h1>Professional Solutions.<br>Quality Delivered.</h1>
+<p>Welcome to Freelance Hub, your reliable partner for creative, academic, administrative, and business support services. Send us your requirements and let us handle the work.</p>
+<a class="btn btn-light" href="#services">Explore Services</a>
+<a class="btn" href="#contact">Start a Project</a>
+</div>
+</div>
+
+<section class="services" id="services">
+<div class="container">
+<div class="section-title">
+<h2>Services We Offer</h2>
+<p>Customized solutions for your personal, academic, and professional needs.</p>
+</div>
+<div class="cards">
+<div class="card"><div class="icon">🎨</div><span class="number">01 / DESIGN</span><h3>Graphic Design</h3><p>Branding, logos, posters, certificates, infographics, and presentation designs.</p></div>
+<div class="card"><div class="icon">🎬</div><span class="number">02 / VIDEO</span><h3>Video Editing</h3><p>Promotional videos, educational content, reels, and video presentations.</p></div>
+<div class="card"><div class="icon">📊</div><span class="number">03 / DATA</span><h3>Excel & Data</h3><p>Data encoding, spreadsheet management, statistical analysis, and data interpretation.</p></div>
+<div class="card"><div class="icon">📚</div><span class="number">04 / RESEARCH</span><h3>Thesis & Research</h3><p>Research formatting, proofreading, statistical assistance, and academic consultation.</p></div>
+<div class="card"><div class="icon">✍️</div><span class="number">05 / WRITING</span><h3>Writing & Proofreading</h3><p>Grammar correction, English editing, document preparation, and proofreading.</p></div>
+<div class="card"><div class="icon">💻</div><span class="number">06 / SUPPORT</span><h3>Virtual Assistance</h3><p>Administrative support, online research, email management, and data entry.</p></div>
+<div class="card"><div class="icon">📁</div><span class="number">07 / FINANCE</span><h3>Bookkeeping</h3><p>Expense tracking, financial records, income monitoring, and bookkeeping spreadsheets.</p></div>
+</div>
+</div>
+</section>
+
+<section id="portfolio">
+<div class="container">
+<div class="section-title">
+<h2>Our Portfolio</h2>
+<p>A glimpse of the work and services we provide.</p>
+</div>
+<div class="portfolio-grid">
+<div class="sample">Graphic Design<br>Sample Works</div>
+<div class="sample">Excel & Data<br>Projects</div>
+<div class="sample">Research & Academic<br>Documents</div>
+<div class="sample">Presentation<br>Designs</div>
+<div class="sample">Video Editing<br>Projects</div>
+<div class="sample">Administrative<br>Documents</div>
+</div>
+</div>
+</section>
+
+<section class="services" id="process">
+<div class="container">
+<div class="section-title">
+<h2>How It Works</h2>
+<p>A simple and organized process from inquiry to delivery.</p>
+</div>
+<div class="steps">
+<div class="step"><strong>1</strong><h3>Submit</h3><p>Send your requirements and project details.</p></div>
+<div class="step"><strong>2</strong><h3>Assessment</h3><p>Receive project evaluation and quotation.</p></div>
+<div class="step"><strong>3</strong><h3>Confirmation</h3><p>Approve the terms before work begins.</p></div>
+<div class="step"><strong>4</strong><h3>Delivery</h3><p>Receive your completed output.</p></div>
+</div>
+</div>
+</section>
+
+<section class="feedback" id="feedback">
+<div class="container">
+<div class="section-title">
+<h2>Client Feedback</h2>
+<p>Building trust through quality service and client satisfaction.</p>
+</div>
+<div class="quote">
+<p>"We value every project and every client. Your feedback helps us continue improving our services."</p>
+<strong>Freelance Hub</strong>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="container">
+<div class="section-title">
+<h2>Start Your Commission</h2>
+<p>Tell us what you need. Let's work on it together.</p>
+</div>
+<form id="commissionForm">
+<label>Full Name</label>
+<input name="name" required placeholder="Enter your name">
+<label>Email Address</label>
+<input name="email" type="email" required placeholder="Enter your email">
+<label>Service Category</label>
+<select name="service" required>
+<option value="">Select a service</option>
+<option>Graphic Design</option>
+<option>Video Editing</option>
+<option>Excel & Data</option>
+<option>Thesis & Research</option>
+<option>Writing & Proofreading</option>
+<option>Virtual Assistance</option>
+<option>Bookkeeping</option>
+</select>
+<label>Project Deadline</label>
+<input name="deadline" type="date">
+<label>Project Description</label>
+<textarea name="details" required placeholder="Describe your requirements..."></textarea>
+<button class="btn" type="submit">Submit Inquiry</button>
+<p id="formMessage" style="margin-top:12px;font-size:13px"></p>
+</form>
+</div>
+</section>
+</main>
+
+<footer>
+<p><strong>FREELANCE HUB</strong></p>
+<p>Professional Services. Reliable Solutions.</p>
+<p>© 2026 Freelance Hub. All rights reserved.</p>
+</footer>
+
+<script>
+document.getElementById("commissionForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const data=new FormData(this);
+ const subject=encodeURIComponent("New Freelance Hub Commission Inquiry");
+ const body=encodeURIComponent(
+ "Name: "+data.get("name")+
+ "\nEmail: "+data.get("email")+
+ "\nService: "+data.get("service")+
+ "\nDeadline: "+data.get("deadline")+
+ "\nDetails: "+data.get("details")
+ );
+ document.getElementById("formMessage").textContent="Your email application will open with your inquiry. Please send the prepared email.";
+ window.location.href="mailto:YOUR_EMAIL@example.com?subject="+subject+"&body="+body;
+});
+</script>
+</body>
+</html>
