@@ -4,75 +4,188 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RK Freelance Hub | Professional Services</title>
-<meta name="description" content="Professional creative, academic, administrative and business support services.">
+<title>RK Freelance Hub | Professional Commission Services</title>
+<meta name="description" content="RK Freelance Hub offers graphic design, video editing, Excel and data, thesis and research assistance, proofreading, virtual assistance, and bookkeeping.">
 <style>
-:root {
+:root{
   --navy:#142b49;
   --blue:#254b73;
+  --baby:#a9c2dc;
   --silver:#e8edf3;
   --white:#fff;
   --text:#27364a;
+  --muted:#718096;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Arial,sans-serif;color:var(--text);line-height:1.7;background:#fff}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:Arial,sans-serif;color:var(--text);line-height:1.7}
 a{text-decoration:none;color:inherit}
-header{background:white;position:sticky;top:0;z-index:10;border-bottom:1px solid #e5eaf0}
-nav{max-width:1150px;margin:auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:800;color:var(--navy)}
+button,input,select,textarea{font:inherit}
+header{
+ position:sticky;top:0;z-index:100;
+ background:#fff;border-bottom:1px solid #e5eaf0;
+}
+nav{
+ max-width:1200px;margin:auto;padding:15px 25px;
+ display:flex;justify-content:space-between;align-items:center;gap:20px
+}
+.logo{font-size:24px;font-weight:900;color:var(--navy);letter-spacing:-1px}
 .logo span{color:#7894b2}
-.navlinks{display:flex;gap:25px;font-size:14px;font-weight:600}
-.navlinks a:hover{color:#6688ae}
-.btn{display:inline-block;background:var(--navy);color:white;padding:13px 25px;border-radius:30px;font-weight:bold;border:0;cursor:pointer}
-.btn:hover{background:var(--blue)}
-.hero{background:linear-gradient(125deg,#10233c,#315579);color:white;padding:100px 22px}
-.hero-inner{max-width:1100px;margin:auto}
-.eyebrow{text-transform:uppercase;letter-spacing:3px;font-size:12px;color:#c4d6e8;font-weight:bold}
-h1{font-size:clamp(38px,6vw,65px);line-height:1.12;margin:20px 0}
-.hero p{max-width:620px;color:#e0e9f2;font-size:18px;margin-bottom:30px}
-.btn-light{background:white;color:var(--navy);margin-left:10px}
-section{padding:75px 22px}
-.container{max-width:1100px;margin:auto}
-.section-title{text-align:center;margin-bottom:38px}
-.section-title h2{font-size:34px;color:var(--navy)}
-.section-title p{color:#758296;margin-top:8px}
+.navlinks{display:flex;gap:25px;font-size:14px;font-weight:700}
+.navlinks a:hover{color:#7894b2}
+.btn{
+ display:inline-block;background:var(--navy);color:white;
+ padding:13px 25px;border-radius:30px;font-weight:bold;
+ border:1px solid var(--navy);cursor:pointer;transition:.2s
+}
+.btn:hover{background:var(--blue);transform:translateY(-2px)}
+.btn-white{background:white;color:var(--navy);border-color:white}
+.btn-outline{background:transparent;color:white;border-color:#ffffff80}
+.hero{
+ background:linear-gradient(120deg,#10233c,#315579);
+ color:white;padding:95px 25px;overflow:hidden
+}
+.hero-inner{
+ max-width:1150px;margin:auto;
+ display:grid;grid-template-columns:1.2fr .8fr;
+ align-items:center;gap:45px
+}
+.eyebrow{
+ text-transform:uppercase;letter-spacing:3px;
+ font-size:12px;color:#c4d6e8;font-weight:bold
+}
+h1{font-size:clamp(42px,5.5vw,68px);line-height:1.08;margin:20px 0}
+.hero p{max-width:650px;color:#e0e9f2;font-size:17px;margin-bottom:30px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
+.hero-visual{
+ min-height:350px;border:1px solid #ffffff30;
+ border-radius:25px;padding:30px;
+ background:linear-gradient(145deg,#ffffff20,#ffffff08);
+ display:flex;flex-direction:column;justify-content:center;
+ box-shadow:0 25px 70px #0002
+}
+.hero-visual .big{font-size:75px;line-height:1.3}
+.hero-visual h2{font-size:28px;margin:12px 0}
+.hero-visual p{font-size:14px;margin:0;color:#dbe6f2}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.hero-tags span{
+ border:1px solid #ffffff40;padding:5px 12px;
+ border-radius:20px;font-size:11px
+}
+.trust-strip{background:#fff;border-bottom:1px solid #edf0f4}
+.trust-inner{
+ max-width:1150px;margin:auto;padding:23px 25px;
+ display:flex;justify-content:space-around;gap:20px;flex-wrap:wrap;
+ color:var(--navy);font-size:13px;font-weight:bold
+}
+section{padding:80px 25px}
+.container{max-width:1150px;margin:auto}
+.section-title{text-align:center;margin-bottom:42px}
+.section-title h2{font-size:36px;color:var(--navy);line-height:1.2}
+.section-title p{color:var(--muted);margin-top:10px}
 .services{background:#f5f7fa}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{background:white;border:1px solid #e4e9ef;border-radius:16px;padding:27px;transition:.2s}
-.card:hover{transform:translateY(-5px);box-shadow:0 12px 28px #142b4915}
-.card .number{color:#829bb5;font-weight:bold;font-size:13px}
-.card h3{color:var(--navy);margin:10px 0}
-.card p{font-size:14px;color:#6c7888}
-.icon{font-size:30px}
+.card{
+ background:white;border:1px solid #e4e9ef;
+ border-radius:18px;padding:28px;transition:.25s;
+ display:flex;flex-direction:column;align-items:flex-start
+}
+.card:hover{transform:translateY(-6px);box-shadow:0 15px 35px #142b4918}
+.icon{
+ width:58px;height:58px;border-radius:16px;
+ background:#eaf0f7;display:flex;align-items:center;
+ justify-content:center;font-size:29px;margin-bottom:18px
+}
+.number{font-size:11px;font-weight:bold;color:#829bb5;letter-spacing:2px}
+.card h3{color:var(--navy);font-size:19px;margin:8px 0}
+.card p{font-size:14px;color:var(--muted);flex:1}
+.card a{margin-top:20px;font-size:13px;color:var(--blue);font-weight:bold}
+.card a:hover{text-decoration:underline}
 .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.sample{background:var(--silver);border-radius:13px;min-height:155px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:var(--navy);font-weight:bold}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
-.step{padding:20px}
-.step strong{display:inline-flex;width:48px;height:48px;border-radius:50%;background:var(--navy);color:white;align-items:center;justify-content:center;font-size:20px}
-.step h3{margin:13px 0;color:var(--navy)}
+.sample{
+ min-height:210px;border-radius:17px;padding:25px;
+ display:flex;flex-direction:column;justify-content:flex-end;
+ background:linear-gradient(145deg,#142b49,#456d95);
+ color:white;position:relative;overflow:hidden
+}
+.sample:nth-child(2),.sample:nth-child(5){background:linear-gradient(145deg,#304f70,#829bb5)}
+.sample:nth-child(3),.sample:nth-child(6){background:linear-gradient(145deg,#253c57,#607d9e)}
+.sample .sample-icon{font-size:40px;margin-bottom:auto}
+.sample h3{font-size:18px}
+.sample p{font-size:12px;color:#dce7f2}
+.sample small{font-size:10px;opacity:.75;margin-top:7px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step{text-align:center;padding:20px}
+.step strong{
+ display:inline-flex;width:52px;height:52px;border-radius:50%;
+ background:var(--navy);color:white;align-items:center;
+ justify-content:center;font-size:21px
+}
+.step h3{color:var(--navy);margin:13px 0 5px}
+.step p{font-size:13px;color:var(--muted)}
 .feedback{background:#f5f7fa}
-.quote{background:white;border-radius:15px;padding:25px;border:1px solid #e4e9ef}
-.quote p{font-style:italic}
-.quote strong{display:block;margin-top:15px;color:var(--navy)}
+.feedback-card{
+ max-width:750px;margin:auto;background:white;
+ padding:35px;border:1px solid #e4e9ef;border-radius:18px;text-align:center
+}
+.feedback-card .stars{font-size:22px;color:#c39a45}
+.feedback-card p{color:var(--muted);margin:12px 0}
+.feedback-card strong{color:var(--navy)}
 .contact{background:var(--navy);color:white}
 .contact .section-title h2{color:white}
 .contact .section-title p{color:#d0dbea}
-form{max-width:700px;margin:auto;background:white;color:var(--text);padding:30px;border-radius:16px}
-label{display:block;font-weight:bold;font-size:14px;margin:13px 0 5px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #d7dee7;border-radius:8px;font:inherit}
-textarea{min-height:120px;resize:vertical}
-form button{margin-top:20px;width:100%}
-footer{background:#0b1a2b;color:#c5d0dc;text-align:center;padding:28px;font-size:13px}
-@media(max-width:800px){
+.contact-layout{
+ display:grid;grid-template-columns:.8fr 1.2fr;
+ gap:35px;align-items:start
+}
+.contact-info{padding:15px 0}
+.contact-info h3{font-size:27px;margin-bottom:12px}
+.contact-info p{color:#d0dbea;margin-bottom:20px}
+.contact-detail{
+ padding:15px 0;border-bottom:1px solid #ffffff25;
+ font-size:14px;color:#e0e9f2
+}
+form{
+ background:white;color:var(--text);
+ padding:32px;border-radius:18px
+}
+label{display:block;font-weight:bold;font-size:13px;margin:13px 0 5px}
+input,select,textarea{
+ width:100%;padding:12px;border:1px solid #d7dee7;
+ border-radius:8px;background:white;color:var(--text);outline:none
+}
+input:focus,select:focus,textarea:focus{border-color:#7894b2}
+textarea{min-height:125px;resize:vertical}
+form .btn{width:100%;margin-top:20px}
+.form-note{font-size:11px;color:var(--muted);margin-top:12px}
+footer{background:#0b1a2b;color:#c5d0dc;padding:35px 25px}
+.footer-inner{
+ max-width:1150px;margin:auto;display:flex;
+ justify-content:space-between;gap:20px;flex-wrap:wrap
+}
+.footer-logo{font-size:21px;color:white;font-weight:900}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
+.copyright{text-align:center;border-top:1px solid #ffffff20;margin-top:25px;padding-top:20px;font-size:12px}
+@media(max-width:850px){
  .navlinks{display:none}
+ .hero-inner{grid-template-columns:1fr}
+ .hero-visual{min-height:250px}
  .cards{grid-template-columns:repeat(2,1fr)}
  .steps{grid-template-columns:repeat(2,1fr)}
+ .contact-layout{grid-template-columns:1fr}
 }
-@media(max-width:520px){
+@media(max-width:560px){
+ nav{padding:13px 16px}
+ .logo{font-size:19px}
+ nav>.btn{padding:10px 16px;font-size:12px}
+ .hero{padding:70px 20px}
+ .hero-visual{min-height:230px}
+ section{padding:60px 20px}
+ .section-title h2{font-size:29px}
  .cards,.portfolio-grid{grid-template-columns:1fr}
- .hero{padding:75px 22px}
- .btn-light{margin:12px 0 0}
+ .steps{grid-template-columns:1fr 1fr;gap:5px}
+ form{padding:22px}
+ .trust-inner{justify-content:flex-start}
 }
 </style>
 </head>
@@ -80,12 +193,13 @@ footer{background:#0b1a2b;color:#c5d0dc;text-align:center;padding:28px;font-size
 
 <header>
 <nav>
-<a class="logo" href="#">RK <span>FREELANCE HUB.</span></a>
+<a class="logo" href="#home">RK <span>FREELANCE HUB.</span></a>
 <div class="navlinks">
 <a href="#home">Home</a>
 <a href="#services">Services</a>
 <a href="#portfolio">Portfolio</a>
 <a href="#process">How It Works</a>
+<a href="#feedback">Feedback</a>
 <a href="#contact">Contact</a>
 </div>
 <a class="btn" href="#contact">Hire Us</a>
@@ -95,28 +209,101 @@ footer{background:#0b1a2b;color:#c5d0dc;text-align:center;padding:28px;font-size
 <main>
 <div class="hero" id="home">
 <div class="hero-inner">
+<div>
 <div class="eyebrow">Your ideas. Our expertise.</div>
-<h1>Professional Solutions.<br>Quality Delivered.</h1>
-<p>Welcome to RK Freelance Hub, your reliable partner for creative, academic, administrative, and business support services. Send us your requirements and let us handle the work.</p>
-<a class="btn btn-light" href="#services">Explore Services</a>
-<a class="btn" href="#contact">Start a Project</a>
+<h1>Send the Task.<br>Get the Final File.</h1>
+<p>Welcome to RK Freelance Hub, your reliable partner for creative, academic, administrative, and business support. Tell us what you need, set your deadline, and let us handle the details.</p>
+<div class="hero-actions">
+<a class="btn btn-white" href="#services">Explore Services</a>
+<a class="btn btn-outline" href="#contact">Start a Commission</a>
+</div>
+</div>
+<div class="hero-visual">
+<div class="big">✦</div>
+<div class="eyebrow">RK FREELANCE HUB</div>
+<h2>Professional Solutions.<br>Quality Delivered.</h2>
+<p>Creative work. Organized support. Reliable results.</p>
+<div class="hero-tags">
+<span>DESIGN</span><span>ACADEMIC</span><span>DATA</span>
+<span>WRITING</span><span>VIRTUAL SUPPORT</span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="trust-strip">
+<div class="trust-inner">
+<span>✓ Customized Services</span>
+<span>✓ Clear Communication</span>
+<span>✓ Deadline-Oriented</span>
+<span>✓ Client-Focused</span>
 </div>
 </div>
 
 <section class="services" id="services">
 <div class="container">
 <div class="section-title">
-<h2>Services We Offer</h2>
-<p>Customized solutions for your personal, academic, and professional needs.</p>
+<h2>Our Services</h2>
+<p>Explore our seven service specialties. Click a service to start your inquiry.</p>
 </div>
 <div class="cards">
-<div class="card"><div class="icon">🎨</div><span class="number">01 / DESIGN</span><h3>Graphic Design</h3><p>Branding, logos, posters, certificates, infographics, and presentation designs.</p></div>
-<div class="card"><div class="icon">🎬</div><span class="number">02 / VIDEO</span><h3>Video Editing</h3><p>Promotional videos, educational content, reels, and video presentations.</p></div>
-<div class="card"><div class="icon">📊</div><span class="number">03 / DATA</span><h3>Excel & Data</h3><p>Data encoding, spreadsheet management, statistical analysis, and data interpretation.</p></div>
-<div class="card"><div class="icon">📚</div><span class="number">04 / RESEARCH</span><h3>Thesis & Research</h3><p>Research formatting, proofreading, statistical assistance, and academic consultation.</p></div>
-<div class="card"><div class="icon">✍️</div><span class="number">05 / WRITING</span><h3>Writing & Proofreading</h3><p>Grammar correction, English editing, document preparation, and proofreading.</p></div>
-<div class="card"><div class="icon">💻</div><span class="number">06 / SUPPORT</span><h3>Virtual Assistance</h3><p>Administrative support, online research, email management, and data entry.</p></div>
-<div class="card"><div class="icon">📁</div><span class="number">07 / FINANCE</span><h3>Bookkeeping</h3><p>Expense tracking, financial records, income monitoring, and bookkeeping spreadsheets.</p></div>
+
+<div class="card">
+<div class="icon">🎨</div>
+<span class="number">01 / DESIGN</span>
+<h3>Graphic Design</h3>
+<p>Branding, logo design, posters, certificates, infographics, social media materials, and presentation layouts.</p>
+<a href="#contact">Request this service →</a>
+</div>
+
+<div class="card">
+<div class="icon">🎬</div>
+<span class="number">02 / VIDEO</span>
+<h3>Video Editing</h3>
+<p>Promotional videos, educational content, reels, short-form videos, and video presentations.</p>
+<a href="#contact">Request this service →</a>
+</div>
+
+<div class="card">
+<div class="icon">📊</div>
+<span class="number">03 / EXCEL & DATA</span>
+<h3>Excel & Data Management</h3>
+<p>Data encoding, spreadsheet automation, data cleaning, statistical analysis, tables, and interpretation.</p>
+<a href="#contact">Request this service →</a>
+</div>
+
+<div class="card">
+<div class="icon">📚</div>
+<span class="number">04 / RESEARCH</span>
+<h3>Thesis & Research Assistance</h3>
+<p>Research formatting, proofreading, statistical assistance, data presentation, and academic consultation.</p>
+<a href="#contact">Request this service →</a>
+</div>
+
+<div class="card">
+<div class="icon">✍️</div>
+<span class="number">05 / WRITING</span>
+<h3>Writing & Proofreading</h3>
+<p>Grammar correction, English editing, document preparation, proofreading, and professional writing support.</p>
+<a href="#contact">Request this service →</a>
+</div>
+
+<div class="card">
+<div class="icon">💻</div>
+<span class="number">06 / ADMINISTRATIVE</span>
+<h3>Virtual Assistance</h3>
+<p>Administrative support, online research, email management, document organization, and data entry.</p>
+<a href="#contact">Request this service →</a>
+</div>
+
+<div class="card">
+<div class="icon">📁</div>
+<span class="number">07 / FINANCE</span>
+<h3>Bookkeeping</h3>
+<p>Expense tracking, financial record organization, income monitoring, and bookkeeping spreadsheets.</p>
+<a href="#contact">Request this service →</a>
+</div>
+
 </div>
 </div>
 </section>
@@ -124,16 +311,46 @@ footer{background:#0b1a2b;color:#c5d0dc;text-align:center;padding:28px;font-size
 <section id="portfolio">
 <div class="container">
 <div class="section-title">
-<h2>Our Portfolio</h2>
-<p>A glimpse of the work and services we provide.</p>
+<h2>Selected Work Categories</h2>
+<p>A preview of the types of projects available through our services.</p>
 </div>
 <div class="portfolio-grid">
-<div class="sample">Graphic Design<br>Sample Works</div>
-<div class="sample">Excel & Data<br>Projects</div>
-<div class="sample">Research & Academic<br>Documents</div>
-<div class="sample">Presentation<br>Designs</div>
-<div class="sample">Video Editing<br>Projects</div>
-<div class="sample">Administrative<br>Documents</div>
+<div class="sample">
+<div class="sample-icon">🎨</div>
+<h3>Creative Design</h3>
+<p>Branding, posters, and visual materials</p>
+<small>PORTFOLIO CATEGORY</small>
+</div>
+<div class="sample">
+<div class="sample-icon">📊</div>
+<h3>Excel & Data</h3>
+<p>Spreadsheets, reports, and data presentation</p>
+<small>PORTFOLIO CATEGORY</small>
+</div>
+<div class="sample">
+<div class="sample-icon">📚</div>
+<h3>Research Support</h3>
+<p>Academic formatting and statistical outputs</p>
+<small>PORTFOLIO CATEGORY</small>
+</div>
+<div class="sample">
+<div class="sample-icon">📽️</div>
+<h3>Presentations</h3>
+<p>Slides, pitch decks, and infographics</p>
+<small>PORTFOLIO CATEGORY</small>
+</div>
+<div class="sample">
+<div class="sample-icon">🎬</div>
+<h3>Video Projects</h3>
+<p>Edited videos and promotional content</p>
+<small>PORTFOLIO CATEGORY</small>
+</div>
+<div class="sample">
+<div class="sample-icon">📁</div>
+<h3>Business Support</h3>
+<p>Documents and administrative materials</p>
+<small>PORTFOLIO CATEGORY</small>
+</div>
 </div>
 </div>
 </section>
@@ -142,13 +359,29 @@ footer{background:#0b1a2b;color:#c5d0dc;text-align:center;padding:28px;font-size
 <div class="container">
 <div class="section-title">
 <h2>How It Works</h2>
-<p>A simple and organized process from inquiry to delivery.</p>
+<p>A simple and organized process from inquiry to final delivery.</p>
 </div>
 <div class="steps">
-<div class="step"><strong>1</strong><h3>Submit</h3><p>Send your requirements and project details.</p></div>
-<div class="step"><strong>2</strong><h3>Assessment</h3><p>Receive project evaluation and quotation.</p></div>
-<div class="step"><strong>3</strong><h3>Confirmation</h3><p>Approve the terms before work begins.</p></div>
-<div class="step"><strong>4</strong><h3>Delivery</h3><p>Receive your completed output.</p></div>
+<div class="step">
+<strong>1</strong>
+<h3>Submit</h3>
+<p>Send your project details, requirements, and deadline.</p>
+</div>
+<div class="step">
+<strong>2</strong>
+<h3>Assessment</h3>
+<p>We review your request and provide a quotation.</p>
+</div>
+<div class="step">
+<strong>3</strong>
+<h3>Confirmation</h3>
+<p>Confirm the scope, price, and terms before work begins.</p>
+</div>
+<div class="step">
+<strong>4</strong>
+<h3>Delivery</h3>
+<p>Receive your completed project through the agreed channel.</p>
+</div>
 </div>
 </div>
 </section>
@@ -157,11 +390,13 @@ footer{background:#0b1a2b;color:#c5d0dc;text-align:center;padding:28px;font-size
 <div class="container">
 <div class="section-title">
 <h2>Client Feedback</h2>
-<p>Building trust through quality service and client satisfaction.</p>
+<p>Your experience matters. We value every project and every review.</p>
 </div>
-<div class="quote">
-<p>"We value every project and every client. Your feedback helps us continue improving our services."</p>
-<strong>Freelance Hub</strong>
+<div class="feedback-card">
+<div class="stars">★★★★★</div>
+<h3>Have Worked With Us?</h3>
+<p>We appreciate clients who take the time to share their experience. Your feedback helps us improve our services and maintain quality.</p>
+<a class="btn" href="mailto:rkmbmandae@gmail.com?subject=RK%20Freelance%20Hub%20Client%20Feedback">Share Your Feedback</a>
 </div>
 </div>
 </section>
@@ -170,56 +405,85 @@ footer{background:#0b1a2b;color:#c5d0dc;text-align:center;padding:28px;font-size
 <div class="container">
 <div class="section-title">
 <h2>Start Your Commission</h2>
-<p>Tell us what you need. Let's work on it together.</p>
+<p>Send us your project details. We will review your inquiry and get back to you.</p>
 </div>
-<form id="commissionForm">
-<label>Full Name</label>
-<input name="name" required placeholder="Enter your name">
-<label>Email Address</label>
-<input name="email" type="email" required placeholder="Enter your email">
-<label>Service Category</label>
-<select name="service" required>
+<div class="contact-layout">
+<div class="contact-info">
+<h3>Let's work together.</h3>
+<p>Have a project in mind? Provide the necessary details so we can assess your requirements and prepare a suitable quotation.</p>
+<div class="contact-detail">✉ Email: rkmbmandae@gmail.com</div>
+<div class="contact-detail">📌 Seven specialized service categories</div>
+<div class="contact-detail">📅 Project-based and deadline-oriented</div>
+</div>
+
+<form action="https://formsubmit.co/rkmbmandae@gmail.com" method="POST">
+<input type="hidden" name="_subject" value="New Commission Inquiry - RK Freelance Hub">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="true">
+<input type="hidden" name="_next" value="https://rk-freelance-hub.vercel.app/?submitted=true#contact">
+<input type="text" name="_honey" style="display:none">
+
+<label for="name">Full Name *</label>
+<input id="name" name="name" required placeholder="Enter your full name">
+
+<label for="email">Email Address *</label>
+<input id="email" name="email" type="email" required placeholder="Enter your email">
+
+<label for="service">Service Category *</label>
+<select id="service" name="service" required>
 <option value="">Select a service</option>
 <option>Graphic Design</option>
 <option>Video Editing</option>
-<option>Excel & Data</option>
-<option>Thesis & Research</option>
+<option>Excel & Data Management</option>
+<option>Thesis & Research Assistance</option>
 <option>Writing & Proofreading</option>
 <option>Virtual Assistance</option>
 <option>Bookkeeping</option>
 </select>
-<label>Project Deadline</label>
-<input name="deadline" type="date">
-<label>Project Description</label>
-<textarea name="details" required placeholder="Describe your requirements..."></textarea>
-<button class="btn" type="submit">Submit Inquiry</button>
-<p id="formMessage" style="margin-top:12px;font-size:13px"></p>
+
+<label for="deadline">Project Deadline</label>
+<input id="deadline" name="deadline" type="date">
+
+<label for="budget">Estimated Budget</label>
+<select id="budget" name="budget">
+<option value="">Select your budget range</option>
+<option>Below ₱500</option>
+<option>₱500 - ₱1,000</option>
+<option>₱1,001 - ₱3,000</option>
+<option>₱3,001 - ₱5,000</option>
+<option>Above ₱5,000</option>
+<option>Open for quotation</option>
+</select>
+
+<label for="details">Project Description *</label>
+<textarea id="details" name="details" required placeholder="Describe your project, specific requirements, expected output, and other important details..."></textarea>
+
+<button class="btn" type="submit">Submit Commission Inquiry →</button>
+<p class="form-note">Your inquiry will be sent securely through our form service. Please provide accurate contact information so we can respond to your request.</p>
 </form>
+</div>
 </div>
 </section>
 </main>
 
 <footer>
-<p><strong>RK FREELANCE HUB</strong></p>
+<div class="footer-inner">
+<div>
+<div class="footer-logo">RK FREELANCE HUB.</div>
 <p>Professional Services. Reliable Solutions.</p>
-<p>© 2026 RK Freelance Hub. All rights reserved.</p>
+</div>
+<div class="footer-links">
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#portfolio">Portfolio</a>
+<a href="#feedback">Feedback</a>
+<a href="#contact">Contact</a>
+</div>
+</div>
+<div class="copyright">
+© 2026 RK Freelance Hub. All rights reserved.
+</div>
 </footer>
 
-<script>
-document.getElementById("commissionForm").addEventListener("submit",function(e){
- e.preventDefault();
- const data=new FormData(this);
- const subject=encodeURIComponent("New Freelance Hub Commission Inquiry");
- const body=encodeURIComponent(
- "Name: "+data.get("name")+
- "\nEmail: "+data.get("email")+
- "\nService: "+data.get("service")+
- "\nDeadline: "+data.get("deadline")+
- "\nDetails: "+data.get("details")
- );
- document.getElementById("formMessage").textContent="Your email application will open with your inquiry. Please send the prepared email.";
- window.location.href="mailto:YOUR_EMAIL@example.com?subject="+subject+"&body="+body;
-});
-</script>
 </body>
 </html>
