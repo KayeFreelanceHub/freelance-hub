@@ -1317,5 +1317,100 @@ footer {
 document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
+<!-- SUPABASE CONNECTION -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://hjaznphuebqobadwevxm.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_Me4xlb6b_1L2Nw51-aexMA_y1FbJTpn";
+
+const feedbackSupabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+
+async function loadPublicTestimonials() {
+    const gallery = document.getElementById("feedbackGrid");
+
+    if (!gallery) return;
+
+    gallery.textContent = "Loading testimonials...";
+
+    try {
+        const { data, error } = await feedbackSupabase
+            .from("testimonials")
+            .select("id, client_name, service, rating, feedback, image_url, created_at")
+            .eq("is_published", true)
+            .order("created_at", { ascending: false });
+
+        if (error) throw error;
+
+        gallery.replaceChildren();
+
+        if (!data || data.length === 0) {
+            const empty = document.createElement("div");
+            empty.className = "feedback-card";
+            empty.textContent = "No published testimonials yet. Please check back soon.";
+            gallery.appendChild(empty);
+            return;
+        }
+
+        for (const item of data) {
+            const card = document.createElement("div");
+            card.className = "feedback-card";
+
+            const name = document.createElement("h3");
+            name.textContent = item.client_name || "Client";
+
+            const service = document.createElement("p");
+            service.textContent = item.service || "";
+
+            const stars = document.createElement("div");
+            stars.className = "feedback-stars";
+            stars.textContent = "★".repeat(
+                Math.max(0, Math.min(5, Number(item.rating) || 0))
+            );
+
+            const message = document.createElement("p");
+            message.className = "feedback-message";
+            message.textContent = item.feedback || "";
+
+            card.append(name, service, stars, message);
+
+            if (item.image_url) {
+                const { data: imageData, error: imageError } =
+                    await feedbackSupabase.storage
+                        .from("feedback-images")
+                        .createSignedUrl(item.image_url, 3600);
+
+                if (!imageError && imageData?.signedUrl) {
+                    const image = document.createElement("img");
+                    image.src = imageData.signedUrl;
+                    image.alt = "Client feedback screenshot";
+                    image.loading = "lazy";
+                    image.style.width = "100%";
+                    image.style.maxHeight = "420px";
+                    image.style.objectFit = "contain";
+                    image.style.marginTop = "15px";
+                    image.style.borderRadius = "7px";
+
+                    card.appendChild(image);
+                }
+            }
+
+            gallery.appendChild(card);
+        }
+
+    } catch (error) {
+        console.error("Feedback loading error:", error);
+
+        gallery.textContent =
+            "Unable to load testimonials right now. Please try again later.";
+    }
+}
+
+loadPublicTestimonials();
+</script>
+
 </body>
 </html>
