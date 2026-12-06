@@ -450,6 +450,41 @@ section {
     border-radius: 7px;
 }
 
+/* FEEDBACK IMAGE VIEWER */
+
+.feedback-image-viewer {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.94);
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.feedback-image-viewer.active {
+    display: flex;
+}
+
+.feedback-image-viewer img {
+    max-width: 95%;
+    max-height: 90vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.feedback-viewer-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    background: transparent;
+    border: none;
+    color: #E8EDF5;
+    font-size: 42px;
+    cursor: pointer;
+}
+
 /* LEAVE FEEDBACK */
 
 .leave-feedback {
@@ -1163,6 +1198,27 @@ footer {
     </div>
 </section>
 
+<!-- FEEDBACK IMAGE VIEWER -->
+
+<div id="feedbackImageViewer" class="feedback-image-viewer">
+
+    <button
+        type="button"
+        class="feedback-viewer-close"
+        aria-label="Close enlarged image"
+        onclick="closeFeedbackImage()"
+    >
+        &times;
+    </button>
+
+    <img
+        id="enlargedFeedbackImage"
+        src=""
+        alt="Enlarged client feedback screenshot"
+    >
+
+</div>
+
 
 <!-- CONTACT -->
 
@@ -1384,17 +1440,28 @@ async function loadPublicTestimonials() {
                         .createSignedUrl(item.image_url, 3600);
 
                 if (!imageError && imageData?.signedUrl) {
-                    const image = document.createElement("img");
-                    image.src = imageData.signedUrl;
-                    image.alt = "Client feedback screenshot";
-                    image.loading = "lazy";
-                    image.style.width = "100%";
-                    image.style.maxHeight = "420px";
-                    image.style.objectFit = "contain";
-                    image.style.marginTop = "15px";
-                    image.style.borderRadius = "7px";
+                    
+const image = document.createElement("img");
+image.src = imageData.signedUrl;
+image.alt = "Client feedback screenshot";
+image.loading = "lazy";
+image.style.width = "100%";
+image.style.maxHeight = "420px";
+image.style.objectFit = "contain";
+image.style.marginTop = "15px";
+image.style.borderRadius = "7px";
+image.style.cursor = "zoom-in";
 
-                    card.appendChild(image);
+image.addEventListener("click", () => {
+    const viewer = document.getElementById("feedbackImageViewer");
+    const enlarged = document.getElementById("enlargedFeedbackImage");
+
+    enlarged.src = image.src;
+    viewer.classList.add("active");
+});
+
+card.appendChild(image);
+
                 }
             }
 
@@ -1410,7 +1477,29 @@ async function loadPublicTestimonials() {
 }
 
 loadPublicTestimonials();
-</script>
+</script
+function closeFeedbackImage() {
+    const viewer = document.getElementById("feedbackImageViewer");
+    const enlarged = document.getElementById("enlargedFeedbackImage");
+
+    viewer.classList.remove("active");
+    enlarged.src = "";
+}
+
+// Close when clicking the dark background
+document.getElementById("feedbackImageViewer").addEventListener("click", function(event) {
+    if (event.target === this) {
+        closeFeedbackImage();
+    }
+});
+
+// Close using the Escape key
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeFeedbackImage();
+    }
+});
+>
 
 </body>
 </html>
