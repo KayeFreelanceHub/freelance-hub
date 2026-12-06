@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,13 +6,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>RK Freelance Hub | Your Go-To Hub for Every Project</title>
-
-<meta name="description" content="RK Freelance Hub offers creative, academic, administrative, and business assistance. Your Go-To Hub for Every Project.">
+<meta name="description" content="Your Go-To Hub for Every Project. Discover creative, academic, administrative, and business assistance at RK Freelance Hub.">
 
 <style>
 :root {
     --bg: #080E1A;
-    --bg-secondary: #0D1728;
+    --bg2: #0D1728;
     --card: #111E32;
     --card-hover: #17263D;
     --accent: #7895B8;
@@ -36,8 +36,8 @@ body {
 }
 
 a {
-    color: inherit;
     text-decoration: none;
+    color: inherit;
 }
 
 .container {
@@ -45,13 +45,11 @@ a {
     margin: auto;
 }
 
-/* NAVIGATION */
-
 header {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(8, 14, 26, 0.94);
+    background: rgba(8,14,26,.96);
     backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
 }
@@ -61,7 +59,7 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 25px;
+    gap: 20px;
 }
 
 .brand {
@@ -70,81 +68,76 @@ header {
     gap: 12px;
     font-weight: 800;
     letter-spacing: 1px;
-    font-size: 17px;
+    font-size: 16px;
 }
 
 .logo-mark {
-    width: 42px;
-    height: 42px;
-    border: 1px solid var(--accent);
-    color: var(--silver);
+    width: 43px;
+    height: 43px;
     display: grid;
     place-items: center;
-    border-radius: 10px;
-    font-weight: 800;
-    letter-spacing: -2px;
+    border: 1px solid var(--accent);
+    color: var(--silver);
+    border-radius: 9px;
     font-size: 19px;
+    letter-spacing: -2px;
 }
 
 .brand small {
     display: block;
-    font-size: 9px;
     color: var(--muted);
-    letter-spacing: 3px;
+    font-size: 9px;
+    letter-spacing: 2.5px;
     font-weight: 500;
 }
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 28px;
-    font-size: 13px;
+    flex-wrap: wrap;
+    gap: 22px;
+    font-size: 12px;
     color: var(--muted);
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.footer-links a:hover {
     color: var(--silver);
 }
 
 .nav-button {
-    padding: 10px 18px;
     border: 1px solid var(--accent);
+    padding: 9px 16px;
     border-radius: 5px;
     color: var(--silver);
 }
 
-/* HERO */
-
 .hero {
-    min-height: 600px;
+    min-height: 590px;
     display: flex;
     align-items: center;
-    position: relative;
-    overflow: hidden;
     background:
-        radial-gradient(ellipse at 85% 40%, rgba(120,149,184,0.13), transparent 45%),
+        radial-gradient(ellipse at 85% 35%, rgba(120,149,184,.14), transparent 45%),
         var(--bg);
 }
 
 .hero-content {
-    max-width: 750px;
+    max-width: 760px;
     padding: 100px 0;
-    position: relative;
-    z-index: 2;
 }
 
 .eyebrow {
     color: var(--accent);
-    letter-spacing: 4px;
     text-transform: uppercase;
-    font-size: 11px;
+    letter-spacing: 4px;
+    font-size: 10px;
     font-weight: 700;
-    margin-bottom: 22px;
+    margin-bottom: 17px;
 }
 
 .hero h1 {
     font-size: clamp(42px, 7vw, 76px);
-    line-height: 1.12;
+    line-height: 1.1;
     letter-spacing: -2px;
     margin-bottom: 25px;
 }
@@ -156,32 +149,34 @@ header {
 .hero p {
     color: var(--muted);
     max-width: 620px;
-    font-size: 16px;
-    margin-bottom: 35px;
+    font-size: 15px;
+    margin-bottom: 32px;
 }
 
 .hero-buttons {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 13px;
 }
 
 .btn {
     display: inline-block;
-    padding: 13px 24px;
+    padding: 13px 23px;
     border-radius: 5px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     transition: .25s;
 }
 
 .btn-primary {
     background: var(--accent);
-    color: #080E1A;
+    color: var(--bg);
+    border: 1px solid var(--accent);
 }
 
 .btn-primary:hover {
     background: var(--silver);
+    border-color: var(--silver);
     transform: translateY(-2px);
 }
 
@@ -195,13 +190,11 @@ header {
     background: var(--card);
 }
 
-/* TRUST STRIP */
-
 .trust-strip {
+    padding: 22px 0;
+    background: var(--bg2);
     border-top: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
-    background: var(--bg-secondary);
-    padding: 22px 0;
 }
 
 .trust-items {
@@ -210,95 +203,141 @@ header {
     flex-wrap: wrap;
     gap: 15px;
     color: var(--muted);
-    font-size: 12px;
-    letter-spacing: 1px;
+    font-size: 11px;
     text-transform: uppercase;
+    letter-spacing: 1px;
 }
 
-/* GENERAL SECTIONS */
-
 section {
-    padding: 95px 0;
+    padding: 90px 0;
 }
 
 .section-heading {
     text-align: center;
-    margin-bottom: 48px;
+    margin-bottom: 45px;
 }
 
 .section-heading .eyebrow {
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 .section-heading h2 {
-    font-size: clamp(29px, 4vw, 42px);
+    font-size: clamp(28px, 4vw, 42px);
     letter-spacing: -1px;
     margin-bottom: 12px;
 }
 
 .section-heading p {
     color: var(--muted);
-    max-width: 600px;
+    max-width: 630px;
     margin: auto;
-    font-size: 14px;
+    font-size: 13px;
 }
 
-/* SERVICES */
-
-.services-section {
-    background: var(--bg-secondary);
+.services-section,
+.qualifications-section,
+.process-section {
+    background: var(--bg2);
 }
 
 .services-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    gap: 18px;
 }
 
 .service-card {
+    padding: 28px;
     background: var(--card);
     border: 1px solid var(--border);
-    padding: 30px;
     border-radius: 9px;
-    transition: .3s;
+    transition: .25s;
 }
 
-.service-card:hover {
-    transform: translateY(-5px);
-    border-color: var(--accent);
+.service-card:hover,
+.qualification-card:hover {
     background: var(--card-hover);
+    border-color: var(--accent);
+    transform: translateY(-4px);
 }
 
 .icon-box {
-    width: 48px;
-    height: 48px;
-    border: 1px solid var(--border);
-    background: rgba(120,149,184,0.08);
-    border-radius: 8px;
+    width: 46px;
+    height: 46px;
     display: grid;
     place-items: center;
-    margin-bottom: 22px;
     color: var(--silver);
+    background: rgba(120,149,184,.08);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 20px;
 }
 
 .icon-box svg {
-    width: 23px;
-    height: 23px;
-    stroke: currentColor;
+    width: 22px;
+    height: 22px;
     fill: none;
+    stroke: currentColor;
     stroke-width: 1.6;
     stroke-linecap: round;
     stroke-linejoin: round;
 }
 
 .service-card h3 {
-    font-size: 17px;
-    margin-bottom: 10px;
+    font-size: 16px;
+    margin-bottom: 9px;
 }
 
 .service-card p {
     color: var(--muted);
+    font-size: 12px;
+}
+
+/* QUALIFICATIONS */
+
+.qualification-intro {
+    text-align: center;
+    color: var(--muted);
     font-size: 13px;
+    max-width: 720px;
+    margin: -25px auto 35px;
+}
+
+.qualifications-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+}
+
+.qualification-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 24px;
+    transition: .25s;
+}
+
+.qualification-symbol {
+    color: var(--accent);
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.qualification-card h3 {
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.qualification-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.credential-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 28px;
 }
 
 /* PORTFOLIO */
@@ -306,19 +345,19 @@ section {
 .portfolio-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    gap: 18px;
 }
 
 .portfolio-card {
-    min-height: 220px;
-    border: 1px solid var(--border);
-    background: linear-gradient(145deg, #14233A, #0C1525);
-    border-radius: 9px;
+    min-height: 205px;
     padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: linear-gradient(145deg, #14233A, #0C1525);
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    transition: .3s;
+    transition: .25s;
 }
 
 .portfolio-card:hover {
@@ -329,51 +368,47 @@ section {
 .portfolio-card span {
     color: var(--accent);
     font-size: 10px;
-    text-transform: uppercase;
     letter-spacing: 2px;
-    margin-bottom: 8px;
+    text-transform: uppercase;
+    margin-bottom: 7px;
 }
 
 .portfolio-card h3 {
-    font-size: 19px;
+    font-size: 17px;
 }
 
 /* PROCESS */
 
-.process-section {
-    background: var(--bg-secondary);
-}
-
 .process-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
+    gap: 17px;
 }
 
 .process-card {
-    padding: 25px;
-    border-left: 1px solid var(--accent);
+    padding: 23px;
     background: var(--card);
+    border-left: 2px solid var(--accent);
 }
 
 .process-number {
     color: var(--accent);
-    font-size: 28px;
+    font-size: 26px;
     font-weight: 800;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
 }
 
 .process-card h3 {
-    font-size: 16px;
+    font-size: 15px;
     margin-bottom: 8px;
 }
 
 .process-card p {
-    font-size: 13px;
     color: var(--muted);
+    font-size: 12px;
 }
 
-/* TESTIMONIALS */
+/* FEEDBACK GALLERY */
 
 .feedback-section {
     background: var(--bg);
@@ -382,73 +417,89 @@ section {
 .feedback-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+    gap: 18px;
 }
 
 .feedback-card {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 9px;
-    padding: 30px;
+    padding: 25px;
 }
 
 .feedback-card h3 {
-    font-size: 16px;
-    margin-bottom: 10px;
+    font-size: 15px;
+    margin-bottom: 8px;
 }
 
 .feedback-card p {
     color: var(--muted);
-    font-size: 13px;
+    font-size: 12px;
 }
 
 .feedback-placeholder {
+    min-height: 150px;
     margin-top: 18px;
-    border: 1px dashed var(--accent);
-    border-radius: 7px;
-    padding: 22px;
+    padding: 20px;
+    display: grid;
+    place-items: center;
+    text-align: center;
     color: var(--muted);
     font-size: 12px;
-    text-align: center;
+    border: 1px dashed var(--accent);
+    border-radius: 7px;
 }
 
-/* CONTACT */
+/* LEAVE FEEDBACK */
 
-.contact-section {
-    background: var(--bg-secondary);
-}
-
-.contact-wrapper {
-    display: grid;
-    grid-template-columns: .8fr 1.2fr;
-    gap: 45px;
-    align-items: start;
-}
-
-.contact-info h2 {
-    font-size: 35px;
-    line-height: 1.2;
-    margin-bottom: 18px;
-}
-
-.contact-info p {
-    color: var(--muted);
-    font-size: 14px;
-    margin-bottom: 22px;
-}
-
-.contact-detail {
-    color: var(--silver);
-    font-size: 13px;
-    margin-top: 15px;
-    word-break: break-word;
-}
-
-.contact-form {
+.leave-feedback {
+    margin-top: 40px;
+    padding: 32px;
     background: var(--card);
     border: 1px solid var(--border);
-    padding: 30px;
     border-radius: 9px;
+}
+
+.leave-feedback h3 {
+    font-size: 23px;
+    margin-bottom: 8px;
+}
+
+.leave-feedback > p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.rating-stars {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    gap: 7px;
+    margin: 8px 0 10px;
+}
+
+.rating-stars input {
+    display: none;
+}
+
+.rating-stars label {
+    font-size: 32px;
+    color: var(--border);
+    cursor: pointer;
+    transition: .2s;
+}
+
+.rating-stars label:hover,
+.rating-stars label:hover ~ label,
+.rating-stars input:checked ~ label {
+    color: var(--accent);
+}
+
+.rating-caption {
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 17px;
 }
 
 .form-row {
@@ -458,7 +509,7 @@ section {
 }
 
 .form-group {
-    margin-bottom: 17px;
+    margin-bottom: 16px;
 }
 
 .form-group label {
@@ -472,13 +523,13 @@ section {
 .form-group select,
 .form-group textarea {
     width: 100%;
+    padding: 12px;
+    color: var(--white);
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 5px;
-    padding: 13px;
-    color: var(--white);
     font-family: inherit;
-    font-size: 13px;
+    font-size: 12px;
     outline: none;
 }
 
@@ -488,20 +539,58 @@ section {
     border-color: var(--accent);
 }
 
-.form-group textarea {
-    min-height: 125px;
-    resize: vertical;
-}
-
 .form-group select option {
     background: var(--bg);
 }
 
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
 .submit-button {
     width: 100%;
-    border: none;
     cursor: pointer;
     font-family: inherit;
+}
+
+/* CONTACT */
+
+.contact-section {
+    background: var(--bg2);
+}
+
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.contact-info h2 {
+    font-size: 34px;
+    line-height: 1.2;
+    margin-bottom: 17px;
+}
+
+.contact-info p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.contact-detail {
+    color: var(--silver);
+    font-size: 12px;
+    margin-top: 13px;
+    overflow-wrap: anywhere;
+}
+
+.contact-form {
+    padding: 28px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 9px;
 }
 
 /* FOOTER */
@@ -520,26 +609,20 @@ footer {
     gap: 20px;
 }
 
-.footer-content p {
-    font-size: 12px;
+.footer-content p,
+.footer-links {
     color: var(--muted);
+    font-size: 11px;
 }
 
 .footer-links {
     display: flex;
-    gap: 20px;
-    font-size: 12px;
-    color: var(--muted);
+    gap: 18px;
 }
-
-.footer-links a:hover {
-    color: var(--silver);
-}
-
-/* RESPONSIVE */
 
 @media (max-width: 850px) {
     .services-grid,
+    .qualifications-grid,
     .portfolio-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -555,23 +638,12 @@ footer {
 
 @media (max-width: 600px) {
     .navbar {
-        padding: 15px 0;
+        padding: 13px 0;
         align-items: flex-start;
     }
 
-    .nav-links {
-        gap: 12px;
-        font-size: 11px;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-    }
-
-    .nav-button {
-        padding: 6px 10px;
-    }
-
     .brand {
-        font-size: 13px;
+        font-size: 12px;
     }
 
     .logo-mark {
@@ -579,8 +651,18 @@ footer {
         height: 36px;
     }
 
+    .nav-links {
+        gap: 10px;
+        font-size: 10px;
+        justify-content: flex-end;
+    }
+
+    .nav-button {
+        padding: 6px 9px;
+    }
+
     .hero {
-        min-height: 520px;
+        min-height: 500px;
     }
 
     .hero-content {
@@ -588,10 +670,11 @@ footer {
     }
 
     section {
-        padding: 70px 0;
+        padding: 68px 0;
     }
 
     .services-grid,
+    .qualifications-grid,
     .portfolio-grid,
     .feedback-grid,
     .process-grid {
@@ -603,8 +686,9 @@ footer {
         gap: 0;
     }
 
+    .leave-feedback,
     .contact-form {
-        padding: 22px;
+        padding: 21px;
     }
 
     .trust-items {
@@ -624,7 +708,6 @@ footer {
 
 <header>
     <div class="container navbar">
-
         <a href="#home" class="brand">
             <div class="logo-mark">RK</div>
             <div>
@@ -636,11 +719,11 @@ footer {
         <nav class="nav-links">
             <a href="#home">Home</a>
             <a href="#services">Services</a>
+            <a href="#qualifications">Credentials</a>
             <a href="#portfolio">Portfolio</a>
             <a href="#feedback">Feedback</a>
             <a href="#contact" class="nav-button">Get Started</a>
         </nav>
-
     </div>
 </header>
 
@@ -651,7 +734,6 @@ footer {
 <section class="hero" id="home">
     <div class="container">
         <div class="hero-content">
-
             <div class="eyebrow">Welcome to RK Freelance Hub</div>
 
             <h1>
@@ -660,26 +742,18 @@ footer {
             </h1>
 
             <p>
-                From creative projects and academic assistance to administrative
-                and business support, we're your dependable partner for getting
-                things done with quality and care.
+                From creative projects and academic assistance to
+                administrative and business support, we're your dependable
+                partner for getting things done with quality and care.
             </p>
 
             <div class="hero-buttons">
-                <a href="#services" class="btn btn-primary">
-                    Explore Our Services
-                </a>
-
-                <a href="#contact" class="btn btn-outline">
-                    Start a Project
-                </a>
+                <a href="#services" class="btn btn-primary">Explore Our Services</a>
+                <a href="#contact" class="btn btn-outline">Start a Project</a>
             </div>
-
         </div>
     </div>
 </section>
-
-<!-- TRUST STRIP -->
 
 <div class="trust-strip">
     <div class="container trust-items">
@@ -694,7 +768,6 @@ footer {
 
 <section class="services-section" id="services">
     <div class="container">
-
         <div class="section-heading">
             <div class="eyebrow">What We Do</div>
             <h2>Solutions for Every Need.</h2>
@@ -714,10 +787,7 @@ footer {
                     </svg>
                 </div>
                 <h3>Graphic Design</h3>
-                <p>
-                    Creative layouts, presentations, promotional materials,
-                    social media graphics, and other visual designs.
-                </p>
+                <p>Creative layouts, presentations, promotional materials, social media graphics, and other visual designs.</p>
             </div>
 
             <div class="service-card">
@@ -728,10 +798,7 @@ footer {
                     </svg>
                 </div>
                 <h3>Video Editing</h3>
-                <p>
-                    Clean and engaging video edits for presentations,
-                    social media content, and personal or business projects.
-                </p>
+                <p>Clean and engaging video edits for presentations, social media content, and personal or business projects.</p>
             </div>
 
             <div class="service-card">
@@ -742,10 +809,7 @@ footer {
                     </svg>
                 </div>
                 <h3>Excel & Data Management</h3>
-                <p>
-                    Spreadsheet organization, formulas, data encoding,
-                    reports, and customized Excel solutions.
-                </p>
+                <p>Spreadsheet organization, formulas, data encoding, reports, and customized Excel solutions.</p>
             </div>
 
             <div class="service-card">
@@ -756,10 +820,7 @@ footer {
                     </svg>
                 </div>
                 <h3>Thesis & Research Assistance</h3>
-                <p>
-                    Research support, statistical assistance, proofreading,
-                    formatting, and academic document preparation.
-                </p>
+                <p>Research support, statistical assistance, validation, proofreading, formatting, and academic document preparation.</p>
             </div>
 
             <div class="service-card">
@@ -770,10 +831,7 @@ footer {
                     </svg>
                 </div>
                 <h3>Writing & Proofreading</h3>
-                <p>
-                    Professional writing support, editing, grammar checking,
-                    document polishing, and proofreading.
-                </p>
+                <p>Professional writing support, editing, grammar checking, document polishing, and proofreading.</p>
             </div>
 
             <div class="service-card">
@@ -784,10 +842,7 @@ footer {
                     </svg>
                 </div>
                 <h3>Virtual Assistance</h3>
-                <p>
-                    Administrative support, online research, file organization,
-                    documentation, and other remote assistance.
-                </p>
+                <p>Administrative support, online research, file organization, documentation, and remote assistance.</p>
             </div>
 
             <div class="service-card">
@@ -798,13 +853,95 @@ footer {
                     </svg>
                 </div>
                 <h3>Bookkeeping</h3>
-                <p>
-                    Organized financial records, transaction tracking,
-                    expense monitoring, and spreadsheet-based reports.
-                </p>
+                <p>Organized financial records, transaction tracking, expense monitoring, and spreadsheet-based reports.</p>
             </div>
 
         </div>
+    </div>
+</section>
+
+<!-- QUALIFICATIONS AND CERTIFICATIONS -->
+
+<section class="qualifications-section" id="qualifications">
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="eyebrow">Professional Background</div>
+            <h2>Qualifications & Credentials.</h2>
+            <p>
+                A foundation of professional training, academic preparation,
+                and relevant qualifications supporting the services we offer.
+            </p>
+        </div>
+
+        <p class="qualification-intro">
+            The professional qualifications behind RK Freelance Hub reflect
+            our commitment to competence, accuracy, and continuous improvement.
+        </p>
+
+        <div class="qualifications-grid">
+
+            <div class="qualification-card">
+                <div class="qualification-symbol">01</div>
+                <h3>Licensed Teacher</h3>
+                <p>Professional teaching qualification supporting educational and academic assistance.</p>
+            </div>
+
+            <div class="qualification-card">
+                <div class="qualification-symbol">02</div>
+                <h3>Certified Grammarian & Proofreader</h3>
+                <p>Training and certification in grammar, language accuracy, and written document review.</p>
+            </div>
+
+            <div class="qualification-card">
+                <div class="qualification-symbol">03</div>
+                <h3>Certified Statistician</h3>
+                <p>Statistical knowledge and qualification supporting data analysis and research-related work.</p>
+            </div>
+
+            <div class="qualification-card">
+                <div class="qualification-symbol">04</div>
+                <h3>Qualified Research Validator</h3>
+                <p>Qualification supporting research instrument review and validation assistance.</p>
+            </div>
+
+            <div class="qualification-card">
+                <div class="qualification-symbol">05</div>
+                <h3>Certified Graphics Artist</h3>
+                <p>Creative design qualification supporting visual communication and graphic design services.</p>
+            </div>
+
+            <div class="qualification-card">
+                <div class="qualification-symbol">06</div>
+                <h3>ESL / TOEFL Certified</h3>
+                <p>English language-related training and certification supporting communication and language assistance.</p>
+            </div>
+
+            <div class="qualification-card">
+                <div class="qualification-symbol">07</div>
+                <h3>General Virtual Assistant</h3>
+                <p>Professional preparation for administrative, organizational, and remote support tasks.</p>
+            </div>
+
+            <div class="qualification-card">
+                <div class="qualification-symbol">08</div>
+                <h3>Bookkeeping</h3>
+                <p>Bookkeeping training and skills supporting organized financial records and documentation.</p>
+            </div>
+
+            <div class="qualification-card">
+                <div class="qualification-symbol">09</div>
+                <h3>STEM Strand Graduate with Honors</h3>
+                <p>Academic background in Science, Technology, Engineering, and Mathematics.</p>
+            </div>
+
+        </div>
+
+        <p class="credential-note">
+            Individual qualifications and certifications are held by the
+            service provider and are not representations of company-wide accreditation.
+        </p>
+
     </div>
 </section>
 
@@ -812,18 +949,16 @@ footer {
 
 <section id="portfolio">
     <div class="container">
-
         <div class="section-heading">
             <div class="eyebrow">Selected Work</div>
             <h2>Our Work Speaks.</h2>
             <p>
                 A collection of projects, creative outputs, and work samples
-                that showcase the range of our services.
+                showcasing the range of our services.
             </p>
         </div>
 
         <div class="portfolio-grid">
-
             <div class="portfolio-card">
                 <span>01 / Creative</span>
                 <h3>Graphic Design Projects</h3>
@@ -853,9 +988,7 @@ footer {
                 <span>06 / Professional</span>
                 <h3>Writing & Bookkeeping</h3>
             </div>
-
         </div>
-
     </div>
 </section>
 
@@ -863,54 +996,36 @@ footer {
 
 <section class="process-section">
     <div class="container">
-
         <div class="section-heading">
             <div class="eyebrow">Simple & Convenient</div>
             <h2>How It Works.</h2>
-            <p>
-                Getting started is simple. Tell us what you need
-                and we'll help you move your project forward.
-            </p>
+            <p>Getting started is simple. Tell us what you need and let's move your project forward.</p>
         </div>
 
         <div class="process-grid">
-
             <div class="process-card">
                 <div class="process-number">01</div>
                 <h3>Send Your Inquiry</h3>
-                <p>
-                    Tell us about your project, requirements,
-                    preferred deadline, and budget.
-                </p>
+                <p>Tell us about your project, requirements, preferred deadline, and budget.</p>
             </div>
 
             <div class="process-card">
                 <div class="process-number">02</div>
                 <h3>Discuss the Details</h3>
-                <p>
-                    We'll review your requirements and discuss
-                    the scope, pricing, and timeline.
-                </p>
+                <p>We'll review your requirements and discuss the scope, pricing, and timeline.</p>
             </div>
 
             <div class="process-card">
                 <div class="process-number">03</div>
                 <h3>Let Us Work on It</h3>
-                <p>
-                    Once everything is agreed upon, we'll begin
-                    working on your project.
-                </p>
+                <p>Once everything is agreed upon, we'll begin working on your project.</p>
             </div>
 
             <div class="process-card">
                 <div class="process-number">04</div>
                 <h3>Receive Your Output</h3>
-                <p>
-                    Your completed project will be delivered
-                    according to the agreed arrangement.
-                </p>
+                <p>Your completed project will be delivered according to the agreed arrangement.</p>
             </div>
-
         </div>
     </div>
 </section>
@@ -925,35 +1040,133 @@ footer {
             <h2>Your Feedback Matters.</h2>
             <p>
                 Every project is an opportunity to build trust.
-                This space is dedicated to sharing genuine client feedback.
+                We appreciate every client who takes the time to share their experience.
             </p>
         </div>
+
+        <!-- SCREENSHOT GALLERY PLACEHOLDERS -->
 
         <div class="feedback-grid">
 
             <div class="feedback-card">
-                <h3>Client Feedback</h3>
-                <p>
-                    We value every client's experience and appreciate
-                    the time they take to share their feedback.
-                </p>
+                <h3>Client Testimonials</h3>
+                <p>Genuine feedback screenshots from our clients and service channels.</p>
                 <div class="feedback-placeholder">
-                    Client testimonial screenshot will appear here.
+                    Client feedback screenshots will be displayed here.
                 </div>
             </div>
 
             <div class="feedback-card">
                 <h3>Project Appreciation</h3>
-                <p>
-                    A space for client messages, reviews, and
-                    appreciation received through our service channels.
-                </p>
+                <p>Messages, reviews, and appreciation received after project completion.</p>
                 <div class="feedback-placeholder">
-                    Client testimonial screenshot will appear here.
+                    Project appreciation screenshots will be displayed here.
                 </div>
             </div>
 
         </div>
+
+        <!-- LEAVE A FEEDBACK FORM -->
+
+        <div class="leave-feedback">
+
+            <h3>Leave a Feedback.</h3>
+            <p>
+                Have worked with us before? We'd love to hear about your experience.
+                Your feedback helps us improve our services.
+            </p>
+
+            <form
+                action="https://formsubmit.co/rkmbmandae@gmail.com"
+                method="POST"
+            >
+
+                <input type="hidden" name="_subject"
+                    value="New Client Feedback | RK Freelance Hub">
+
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_captcha" value="false">
+
+                <input type="text" name="_honey" style="display:none">
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="feedback-name">Your Name *</label>
+                        <input
+                            type="text"
+                            id="feedback-name"
+                            name="Client Name"
+                            placeholder="Enter your name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="feedback-service">Service Received *</label>
+                        <select
+                            id="feedback-service"
+                            name="Service Received"
+                            required
+                        >
+                            <option value="">Select a service</option>
+                            <option>Graphic Design</option>
+                            <option>Video Editing</option>
+                            <option>Excel & Data Management</option>
+                            <option>Thesis & Research Assistance</option>
+                            <option>Writing & Proofreading</option>
+                            <option>Virtual Assistance</option>
+                            <option>Bookkeeping</option>
+                            <option>Multiple Services</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label>How would you rate our service? *</label>
+
+                    <div class="rating-stars">
+
+                        <input type="radio" id="star5" name="Rating" value="5 Stars" required>
+                        <label for="star5" title="5 Stars">★</label>
+
+                        <input type="radio" id="star4" name="Rating" value="4 Stars">
+                        <label for="star4" title="4 Stars">★</label>
+
+                        <input type="radio" id="star3" name="Rating" value="3 Stars">
+                        <label for="star3" title="3 Stars">★</label>
+
+                        <input type="radio" id="star2" name="Rating" value="2 Stars">
+                        <label for="star2" title="2 Stars">★</label>
+
+                        <input type="radio" id="star1" name="Rating" value="1 Star">
+                        <label for="star1" title="1 Star">★</label>
+
+                    </div>
+
+                    <div class="rating-caption">
+                        Select your rating from 1 to 5 stars.
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="written-feedback">Your Written Feedback *</label>
+                    <textarea
+                        id="written-feedback"
+                        name="Written Feedback"
+                        placeholder="Tell us about your experience..."
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary submit-button">
+                    Submit My Feedback
+                </button>
+
+            </form>
+        </div>
+
     </div>
 </section>
 
@@ -1001,7 +1214,6 @@ footer {
                     value="New Project Inquiry | RK Freelance Hub">
 
                 <input type="hidden" name="_template" value="table">
-
                 <input type="hidden" name="_captcha" value="false">
 
                 <input type="hidden" name="_next"
@@ -1013,24 +1225,14 @@ footer {
 
                     <div class="form-group">
                         <label for="name">Full Name *</label>
-                        <input
-                            type="text"
-                            id="name"
-                            name="Name"
-                            placeholder="Your name"
-                            required
-                        >
+                        <input type="text" id="name" name="Name"
+                            placeholder="Your name" required>
                     </div>
 
                     <div class="form-group">
                         <label for="email">Email Address *</label>
-                        <input
-                            type="email"
-                            id="email"
-                            name="Email"
-                            placeholder="Your email"
-                            required
-                        >
+                        <input type="email" id="email" name="Email"
+                            placeholder="Your email" required>
                     </div>
 
                 </div>
@@ -1039,7 +1241,6 @@ footer {
 
                     <div class="form-group">
                         <label for="service">Service Needed *</label>
-
                         <select id="service" name="Service" required>
                             <option value="">Select a service</option>
                             <option>Graphic Design</option>
@@ -1055,18 +1256,13 @@ footer {
 
                     <div class="form-group">
                         <label for="deadline">Preferred Deadline</label>
-                        <input
-                            type="date"
-                            id="deadline"
-                            name="Preferred Deadline"
-                        >
+                        <input type="date" id="deadline" name="Preferred Deadline">
                     </div>
 
                 </div>
 
                 <div class="form-group">
                     <label for="budget">Estimated Budget</label>
-
                     <select id="budget" name="Estimated Budget">
                         <option value="">Select your budget range</option>
                         <option>Below ₱500</option>
@@ -1080,7 +1276,6 @@ footer {
 
                 <div class="form-group">
                     <label for="details">Project Details *</label>
-
                     <textarea
                         id="details"
                         name="Project Details"
@@ -1101,8 +1296,6 @@ footer {
 
 </main>
 
-<!-- FOOTER -->
-
 <footer>
     <div class="container footer-content">
 
@@ -1114,13 +1307,12 @@ footer {
             </div>
         </div>
 
-        <p>
-            © <span id="year"></span> RK Freelance Hub. All rights reserved.
-        </p>
+        <p>© <span id="year"></span> RK Freelance Hub. All rights reserved.</p>
 
         <div class="footer-links">
             <a href="#home">Home</a>
             <a href="#services">Services</a>
+            <a href="#qualifications">Credentials</a>
             <a href="#contact">Contact</a>
         </div>
 
