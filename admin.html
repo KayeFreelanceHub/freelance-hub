@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RK Freelance Hub | Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root {
+  --bg:#080E1A;--panel:#0D1728;--panel2:#111E32;
+  --blue:#7895B8;--silver:#C5CEDA;--white:#E8EDF5;
+  --muted:#8D9AAF;--border:#26354A;--danger:#d47f88;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px}
+.login-card{width:100%;max-width:410px;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:34px}
+.logo{font-size:22px;letter-spacing:3px;color:var(--silver);font-weight:bold}
+.sub{color:var(--muted);font-size:13px;line-height:1.6}
+h1,h2,h3{font-weight:500}
+input,select,textarea{width:100%;padding:12px;background:#080E1A;border:1px solid var(--border);border-radius:8px;color:var(--white);margin:7px 0 15px}
+label{font-size:13px;color:var(--silver)}
+.btn{background:var(--blue);color:#080E1A;border:0;border-radius:8px;padding:12px 17px;font-weight:bold}
+.btn:hover{opacity:.88}
+.btn.secondary{background:var(--panel2);color:var(--silver);border:1px solid var(--border)}
+.btn.danger{background:#44252d;color:#f1c5cb}
+.full{width:100%}
+.error{color:#ef9ca5;font-size:13px;margin-top:12px}
+.hidden{display:none!important}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:var(--panel);border-right:1px solid var(--border);padding:26px 18px;flex-shrink:0}
+.brand{padding:8px 10px 28px;border-bottom:1px solid var(--border)}
+.nav{display:grid;gap:8px;margin-top:25px}
+.nav button{background:transparent;border:0;color:var(--muted);text-align:left;padding:13px;border-radius:8px}
+.nav button.active,.nav button:hover{background:var(--panel2);color:var(--white)}
+.main{flex:1;padding:35px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}
+.top h1{margin:0;font-size:26px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:30px}
+.stat,.panel{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:22px}
+.stat p{color:var(--muted);font-size:13px;margin:0 0 12px}
+.stat strong{font-size:30px;font-weight:500}
+.panel h2{font-size:19px;margin:0 0 20px}
+.section{display:none}
+.section.active{display:block}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.review{border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:13px;background:var(--panel2)}
+.review-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.review small{color:var(--muted)}
+.review p{line-height:1.6;color:var(--silver)}
+.review img{max-width:220px;max-height:180px;object-fit:contain;border-radius:8px;display:block;margin-top:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions button{padding:8px 11px;font-size:12px}
+.status{font-size:12px;color:var(--blue)}
+.empty{color:var(--muted);padding:20px 0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
+.form-grid .wide{grid-column:1/-1}
+@media(max-width:760px){
+ .layout{display:block}.sidebar{width:100%;padding:15px}
+ .brand{padding-bottom:12px}.nav{display:flex;overflow:auto;margin-top:12px}
+ .nav button{white-space:nowrap;padding:10px}
+ .main{padding:20px}.stats{grid-template-columns:1fr}
+ .top{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<div id="loginScreen" class="login-wrap">
+  <div class="login-card">
+    <div class="logo">RK</div>
+    <h2>Admin Portal</h2>
+    <p class="sub">RK Freelance Hub<br>Private management access.</p>
+    <form id="loginForm">
+      <label>Admin Email</label>
+      <input id="email" type="email" required placeholder="Admin email">
+      <label>Password</label>
+      <input id="password" type="password" required placeholder="Password">
+      <button class="btn full" type="submit">Sign In</button>
+      <p id="loginError" class="error"></p>
+    </form>
+  </div>
+</div>
+
+<div id="dashboard" class="layout hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">RK</div>
+      <div class="sub">FREELANCE HUB<br>ADMINISTRATION</div>
+    </div>
+    <div class="nav">
+      <button class="active" data-section="overview">Overview</button>
+      <button data-section="testimonials">Testimonials</button>
+      <button data-section="gallery">Feedback Gallery</button>
+    </div>
+    <div style="margin-top:35px">
+      <button id="logout" class="btn secondary full">Sign Out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <section id="overview" class="section active">
+      <div class="top"><div><h1>Overview</h1><p class="sub">Welcome to your RK Freelance Hub workspace.</p></div></div>
+      <div class="stats">
+        <div class="stat"><p>Total Feedback</p><strong id="totalCount">0</strong></div>
+        <div class="stat"><p>Published</p><strong id="publishedCount">0</strong></div>
+        <div class="stat"><p>Pending Review</p><strong id="pendingCount">0</strong></div>
+      </div>
+      <div class="panel"><h2>Workspace</h2><p class="sub">Manage client testimonials and feedback screenshots from one place.</p></div>
+    </section>
+
+    <section id="testimonials" class="section">
+      <div class="toolbar"><h1>Testimonials</h1><button class="btn" id="newReview">+ Add Feedback</button></div>
+      <div id="reviewFormPanel" class="panel hidden">
+        <h2 id="formHeading">Add New Feedback</h2>
+        <form id="reviewForm">
+          <input type="hidden" id="reviewId">
+          <div class="form-grid">
+            <div><label>Client Name</label><input id="clientName" required maxlength="100"></div>
+            <div><label>Service</label>
+              <select id="service" required>
+                <option value="">Select service</option>
+                <option>Graphic Design</option><option>Video Editing</option>
+                <option>Excel & Data Management</option><option>Thesis & Research Assistance</option>
+                <option>Writing & Proofreading</option><option>Virtual Assistance</option>
+                <option>Bookkeeping</option>
+              </select>
+            </div>
+            <div><label>Rating</label>
+              <select id="rating" required>
+                <option value="5">5 Stars</option><option value="4">4 Stars</option>
+                <option value="3">3 Stars</option><option value="2">2 Stars</option>
+                <option value="1">1 Star</option>
+              </select>
+            </div>
+            <div><label>Feedback Screenshot</label><input id="image" type="file" accept="image/png,image/jpeg,image/webp"></div>
+            <div class="wide"><label>Written Feedback</label><textarea id="feedback" rows="5" maxlength="3000" placeholder="Enter client feedback..."></textarea></div>
+          </div>
+          <div class="actions">
+            <button class="btn" type="submit">Save Feedback</button>
+            <button class="btn secondary" type="button" id="cancelForm">Cancel</button>
+          </div>
+          <p id="formError" class="error"></p>
+        </form>
+      </div>
+      <div id="reviewList"></div>
+    </section>
+
+    <section id="gallery" class="section">
+      <h1>Feedback Gallery</h1>
+      <p class="sub">Screenshots attached to your saved testimonials appear here.</p>
+      <div id="galleryList"></div>
+    </section>
+  </main>
+</div>
+
+<script>
+const SUPABASE_URL = "https://hjaznphuebqobadwevxm.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Me4xlb6b_1L2Nw51-aexMA_y1FbJTpn";
+const ADMIN_UID = "4d0b1788-a766-4485-8b9f-2fb2dbf510ff";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let currentReviews = [];
+
+const $ = id => document.getElementById(id);
+const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+
+function showError(id, message) { $(id).textContent = message; }
+
+async function checkSession() {
+  const {data:{session}} = await db.auth.getSession();
+  if (session) await authorize(session);
+  else showLogin();
+}
+
+function showLogin() {
+  $("loginScreen").classList.remove("hidden");
+  $("dashboard").classList.add("hidden");
+}
+
+async function authorize(session) {
+  if (session.user.id !== ADMIN_UID) {
+    await db.auth.signOut();
+    showLogin();
+    showError("loginError","This account is not authorized.");
+    return;
+  }
+  $("loginScreen").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  await loadReviews();
+}
+
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  showError("loginError","");
+  const {data,error} = await db.auth.signInWithPassword({
+    email:$("email").value.trim(),
+    password:$("password").value
+  });
+  if (error) return showError("loginError",error.message);
+  await authorize(data.session);
+});
+
+$("logout").addEventListener("click", async () => {
+  await db.auth.signOut();
+  showLogin();
+});
+
+db.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_OUT") showLogin();
+});
+
+document.querySelectorAll("[data-section]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll("[data-section]").forEach(b=>b.classList.remove("active"));
+    document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+    button.classList.add("active");
+    $(button.dataset.section).classList.add("active");
+  });
+});
+
+async function loadReviews() {
+  const {data,error} = await db.from("testimonials").select("*").order("created_at",{ascending:false});
+  if (error) {
+    $("reviewList").textContent = "Unable to load testimonials: " + error.message;
+    return;
+  }
+  currentReviews = data || [];
+  $("totalCount").textContent = currentReviews.length;
+  $("publishedCount").textContent = currentReviews.filter(r=>r.is_published).length;
+  $("pendingCount").textContent = currentReviews.filter(r=>!r.is_published).length;
+  renderReviews();
+}
+
+function renderReviews() {
+  $("reviewList").innerHTML = currentReviews.length ? currentReviews.map(r => `
+    <article class="review">
+      <div class="review-head">
+        <div><strong>${escapeHTML(r.client_name)}</strong><br>
+        <small>${escapeHTML(r.service)} · ${"★".repeat(r.rating)}</small></div>
+        <span class="status">${r.is_published ? "PUBLISHED" : "UNPUBLISHED"}</span>
+      </div>
+      <p>${escapeHTML(r.feedback || "")}</p>
+      ${r.image_url ? `<img src="${SUPABASE_URL}/storage/v1/object/sign/feedback-images/${encodeURIComponent(r.image_url)}" alt="Feedback screenshot" data-image="${escapeHTML(r.image_url)}">` : ""}
+      <div class="actions">
+        <button class="btn secondary" data-edit="${r.id}">Edit</button>
+        <button class="btn secondary" data-toggle="${r.id}">${r.is_published ? "Unpublish" : "Publish"}</button>
+        <button class="btn danger" data-delete="${r.id}">Delete</button>
+      </div>
+    </article>`).join("") : '<p class="empty">No feedback entries yet.</p>';
+
+  $("galleryList").innerHTML = currentReviews.filter(r=>r.image_url).map(r=>`
+    <article class="review"><strong>${escapeHTML(r.client_name)}</strong> · ${escapeHTML(r.service)}
+    <p class="sub">${r.is_published ? "Published" : "Unpublished"}</p>
+    <img data-image="${escapeHTML(r.image_url)}" alt="Feedback screenshot"></article>
+  `).join("") || '<p class="empty">No feedback screenshots uploaded yet.</p>';
+
+  document.querySelectorAll("[data-image]").forEach(async img => {
+    const {data,error} = await db.storage.from("feedback-images").createSignedUrl(img.dataset.image,3600);
+    if (!error && data) img.src = data.signedUrl;
+  });
+}
+
+$("newReview").addEventListener("click", () => {
+  $("reviewForm").reset();
+  $("reviewId").value="";
+  $("formHeading").textContent="Add New Feedback";
+  $("formError").textContent="";
+  $("reviewFormPanel").classList.remove("hidden");
+});
+
+$("cancelForm").addEventListener("click", ()=>$("reviewFormPanel").classList.add("hidden"));
+
+$("reviewList").addEventListener("click", async e => {
+  const edit = e.target.dataset.edit;
+  const toggle = e.target.dataset.toggle;
+  const del = e.target.dataset.delete;
+  if (edit) {
+    const r = currentReviews.find(x=>x.id===edit);
+    if (!r) return;
+    $("reviewId").value=r.id;
+    $("clientName").value=r.client_name;
+    $("service").value=r.service;
+    $("rating").value=r.rating;
+    $("feedback").value=r.feedback || "";
+    $("formHeading").textContent="Edit Feedback";
+    $("reviewFormPanel").classList.remove("hidden");
+  }
+  if (toggle) {
+    const r=currentReviews.find(x=>x.id===toggle);
+    const {error}=await db.from("testimonials").update({
+      is_published:!r.is_published,updated_at:new Date().toISOString()
+    }).eq("id",toggle);
+    if (error) alert(error.message); else await loadReviews();
+  }
+  if (del && confirm("Delete this feedback permanently?")) {
+    const r=currentReviews.find(x=>x.id===del);
+    if (r?.image_url) await db.storage.from("feedback-images").remove([r.image_url]);
+    const {error}=await db.from("testimonials").delete().eq("id",del);
+    if (error) alert(error.message); else await loadReviews();
+  }
+});
+
+$("reviewForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  showError("formError","");
+  const id=$("reviewId").value;
+  const payload={
+    client_name:$("clientName").value.trim(),
+    service:$("service").value,
+    rating:Number($("rating").value),
+    feedback:$("feedback").value.trim(),
+    updated_at:new Date().toISOString()
+  };
+  const file=$("image").files[0];
+  if (file) {
+    if (file.size > 5*1024*1024) return showError("formError","Image must be 5 MB or smaller.");
+    if (!["image/jpeg","image/png","image/webp"].includes(file.type)) return showError("formError","Use JPG, PNG, or WebP images only.");
+    const path=crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
+    const {error:uploadError}=await db.storage.from("feedback-images").upload(path,file,{contentType:file.type});
+    if (uploadError) return showError("formError",uploadError.message);
+    payload.image_url=path;
+  }
+  const result=id
+    ? await db.from("testimonials").update(payload).eq("id",id)
+    : await db.from("testimonials").insert(payload);
+  if (result.error) return showError("formError",result.error.message);
+  $("reviewForm").reset();
+  $("reviewFormPanel").classList.add("hidden");
+  await loadReviews();
+});
+
+checkSession();
+</script>
+</body>
+</html>
