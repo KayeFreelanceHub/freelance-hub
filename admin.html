@@ -1,149 +1,1080 @@
--- =========================================
--- RK FREELANCE HUB: NEW ADMIN FEATURES
--- =========================================
 
--- 1. CREDENTIALS TABLE
-CREATE TABLE IF NOT EXISTS public.credentials (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    title TEXT NOT NULL,
-    issuer TEXT,
-    issued_date DATE,
-    file_path TEXT NOT NULL,
-    file_type TEXT NOT NULL,
-    is_published BOOLEAN DEFAULT FALSE,
-    created_at TIMESTAMPTZ DEFAULT NOW(),
-    updated_at TIMESTAMPTZ DEFAULT NOW()
-);
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RK Freelance Hub | Admin</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
--- 2. SERVICE COVERS TABLE
-CREATE TABLE IF NOT EXISTS public.service_covers (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    service TEXT NOT NULL UNIQUE,
-    image_path TEXT NOT NULL,
-    is_published BOOLEAN DEFAULT FALSE,
-    updated_at TIMESTAMPTZ DEFAULT NOW()
-);
+<style>
+:root{
+  --bg:#080E1A;--panel:#0D1728;--panel2:#111E32;
+  --blue:#7895B8;--silver:#C5CEDA;--white:#E8EDF5;
+  --muted:#8D9AAF;--border:#26354A;--danger:#d47f88;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px}
+.login-card{width:100%;max-width:410px;background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:34px}
+.logo{font-size:22px;letter-spacing:3px;color:var(--silver);font-weight:bold}
+.sub{color:var(--muted);font-size:13px;line-height:1.6}
+h1,h2,h3{font-weight:500}
+input,select,textarea{
+  width:100%;padding:12px;background:#080E1A;border:1px solid var(--border);
+  border-radius:8px;color:var(--white);margin:7px 0 15px
+}
+input[type=file]{padding:10px}
+label{font-size:13px;color:var(--silver)}
+.btn{background:var(--blue);color:#080E1A;border:0;border-radius:8px;padding:12px 17px;font-weight:bold}
+.btn:hover{opacity:.88}
+.btn.secondary{background:var(--panel2);color:var(--silver);border:1px solid var(--border)}
+.btn.danger{background:#44252d;color:#f1c5cb}
+.full{width:100%}
+.error{color:#ef9ca5;font-size:13px;margin-top:12px}
+.hidden{display:none!important}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:var(--panel);border-right:1px solid var(--border);padding:26px 18px;flex-shrink:0}
+.brand{padding:8px 10px 28px;border-bottom:1px solid var(--border)}
+.nav{display:grid;gap:8px;margin-top:25px}
+.nav button{background:transparent;border:0;color:var(--muted);text-align:left;padding:13px;border-radius:8px}
+.nav button.active,.nav button:hover{background:var(--panel2);color:var(--white)}
+.main{flex:1;padding:35px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}
+.top h1{margin:0;font-size:26px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:30px}
+.stat,.panel{background:var(--panel);border:1px solid var(--border);border-radius:13px;padding:22px}
+.stat p{color:var(--muted);font-size:13px;margin:0 0 12px}
+.stat strong{font-size:30px;font-weight:500}
+.panel h2{font-size:19px;margin:0 0 20px}
+.section{display:none}
+.section.active{display:block}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.review{border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:13px;background:var(--panel2)}
+.review-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.review small{color:var(--muted)}
+.review p{line-height:1.6;color:var(--silver);overflow-wrap:anywhere}
+.review img,.preview-media{max-width:100%;max-height:230px;object-fit:contain;border-radius:8px;display:block;margin-top:12px}
+.review video{max-width:100%;max-height:260px;margin-top:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions button{padding:8px 11px;font-size:12px}
+.status{font-size:12px;color:var(--blue)}
+.empty{color:var(--muted);padding:20px 0}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
+.form-grid .wide{grid-column:1/-1}
+.help{font-size:12px;color:var(--muted);line-height:1.5;margin-top:-8px;margin-bottom:14px}
+.preview-box{background:var(--panel2);border:1px dashed var(--border);border-radius:10px;padding:14px;margin:10px 0 18px}
+.item-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.item-card{background:var(--panel2);border:1px solid var(--border);border-radius:10px;padding:16px;min-width:0}
+.item-card img,.item-card video{width:100%;max-height:180px;object-fit:contain;border-radius:8px;margin-top:10px}
+.item-card h3{font-size:16px;margin:0 0 8px;overflow-wrap:anywhere}
+.item-card p{font-size:13px;color:var(--muted);line-height:1.5;overflow-wrap:anywhere}
+@media(max-width:760px){
+ .layout{display:block}.sidebar{width:100%;padding:15px}
+ .brand{padding-bottom:12px}.nav{display:flex;overflow:auto;margin-top:12px}
+ .nav button{white-space:nowrap;padding:10px}
+ .main{padding:20px}.stats{grid-template-columns:1fr}
+ .top{align-items:flex-start;flex-direction:column}
+ .form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}
+}
+</style>
+</head>
 
--- 3. WEBSITE BANNER TABLE
-CREATE TABLE IF NOT EXISTS public.site_banner (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    media_path TEXT NOT NULL,
-    media_type TEXT NOT NULL,
-    position TEXT DEFAULT 'center',
-    overlay_opacity NUMERIC DEFAULT 0.35,
-    is_published BOOLEAN DEFAULT FALSE,
-    updated_at TIMESTAMPTZ DEFAULT NOW()
-);
+<body>
 
--- =========================================
--- ENABLE ROW LEVEL SECURITY
--- =========================================
+<div id="loginScreen" class="login-wrap">
+  <div class="login-card">
+    <div class="logo">RK</div>
+    <h2>Admin Portal</h2>
+    <p class="sub">RK Freelance Hub<br>Private management access.</p>
+    <form id="loginForm">
+      <label>Admin Email</label>
+      <input id="email" type="email" required placeholder="Admin email">
+      <label>Password</label>
+      <input id="password" type="password" required placeholder="Password">
+      <button class="btn full" type="submit">Sign In</button>
+      <p id="loginError" class="error"></p>
+    </form>
+  </div>
+</div>
 
-ALTER TABLE public.credentials ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.service_covers ENABLE ROW LEVEL SECURITY;
-ALTER TABLE public.site_banner ENABLE ROW LEVEL SECURITY;
+<div id="dashboard" class="layout hidden">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">RK</div>
+      <div class="sub">FREELANCE HUB<br>ADMINISTRATION</div>
+    </div>
 
--- PUBLIC CAN VIEW PUBLISHED CONTENT
-DROP POLICY IF EXISTS "Public can view published credentials" ON public.credentials;
-CREATE POLICY "Public can view published credentials"
-ON public.credentials FOR SELECT
-USING (is_published = TRUE);
+    <div class="nav">
+      <button class="active" data-section="overview">Overview</button>
+      <button data-section="testimonials">Testimonials</button>
+      <button data-section="gallery">Feedback Gallery</button>
+      <button data-section="credentials">Credentials</button>
+      <button data-section="covers">Service Covers</button>
+      <button data-section="banner">Website Banner</button>
+    </div>
 
-DROP POLICY IF EXISTS "Public can view published service covers" ON public.service_covers;
-CREATE POLICY "Public can view published service covers"
-ON public.service_covers FOR SELECT
-USING (is_published = TRUE);
+    <div style="margin-top:35px">
+      <button id="logout" class="btn secondary full">Sign Out</button>
+    </div>
+  </aside>
 
-DROP POLICY IF EXISTS "Public can view published banner" ON public.site_banner;
-CREATE POLICY "Public can view published banner"
-ON public.site_banner FOR SELECT
-USING (is_published = TRUE);
+  <main class="main">
 
--- ADMIN FULL ACCESS
-DROP POLICY IF EXISTS "Admin manages credentials" ON public.credentials;
-CREATE POLICY "Admin manages credentials"
-ON public.credentials FOR ALL
-TO authenticated
-USING (auth.uid() = '4d0b1788-a766-4485-8b9f-2fb2dbf510ff'::uuid)
-WITH CHECK (auth.uid() = '4d0b1788-a766-4485-8b9f-2fb2dbf510ff'::uuid);
+    <!-- OVERVIEW -->
+    <section id="overview" class="section active">
+      <div class="top">
+        <div>
+          <h1>Overview</h1>
+          <p class="sub">Welcome to your RK Freelance Hub workspace.</p>
+        </div>
+      </div>
 
-DROP POLICY IF EXISTS "Admin manages service covers" ON public.service_covers;
-CREATE POLICY "Admin manages service covers"
-ON public.service_covers FOR ALL
-TO authenticated
-USING (auth.uid() = '4d0b1788-a766-4485-8b9f-2fb2dbf510ff'::uuid)
-WITH CHECK (auth.uid() = '4d0b1788-a766-4485-8b9f-2fb2dbf510ff'::uuid);
+      <div class="stats">
+        <div class="stat"><p>Total Feedback</p><strong id="totalCount">0</strong></div>
+        <div class="stat"><p>Published</p><strong id="publishedCount">0</strong></div>
+        <div class="stat"><p>Pending Review</p><strong id="pendingCount">0</strong></div>
+      </div>
 
-DROP POLICY IF EXISTS "Admin manages banner" ON public.site_banner;
-CREATE POLICY "Admin manages banner"
-ON public.site_banner FOR ALL
-TO authenticated
-USING (auth.uid() = '4d0b1788-a766-4485-8b9f-2fb2dbf510ff'::uuid)
-WITH CHECK (auth.uid() = '4d0b1788-a766-4485-8b9f-2fb2dbf510ff'::uuid);
+      <div class="stats">
+        <div class="stat"><p>Credentials</p><strong id="credentialCount">0</strong></div>
+        <div class="stat"><p>Service Covers</p><strong id="coverCount">0</strong></div>
+        <div class="stat"><p>Website Banners</p><strong id="bannerCount">0</strong></div>
+      </div>
 
--- =========================================
--- STORAGE BUCKETS
--- =========================================
+      <div class="panel">
+        <h2>Workspace</h2>
+        <p class="sub">Manage your client feedback, credentials, service images, and website banner from one place.</p>
+      </div>
+    </section>
 
-INSERT INTO storage.buckets (id, name, public)
-VALUES
-    ('credentials-files', 'credentials-files', TRUE),
-    ('service-covers', 'service-covers', TRUE),
-    ('site-banners', 'site-banners', TRUE)
-ON CONFLICT (id) DO NOTHING;
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="section">
+      <div class="toolbar">
+        <h1>Testimonials</h1>
+        <button class="btn" id="newReview">+ Add Feedback</button>
+      </div>
 
--- PUBLIC CAN VIEW FILES
-DROP POLICY IF EXISTS "Public can view credentials files" ON storage.objects;
-CREATE POLICY "Public can view credentials files"
-ON storage.objects FOR SELECT
-USING (bucket_id = 'credentials-files');
+      <div id="reviewFormPanel" class="panel hidden">
+        <h2 id="formHeading">Add New Feedback</h2>
+        <form id="reviewForm">
+          <input type="hidden" id="reviewId">
 
-DROP POLICY IF EXISTS "Public can view service cover files" ON storage.objects;
-CREATE POLICY "Public can view service cover files"
-ON storage.objects FOR SELECT
-USING (bucket_id = 'service-covers');
+          <div class="form-grid">
+            <div>
+              <label>Client Name</label>
+              <input id="clientName" required maxlength="100">
+            </div>
 
-DROP POLICY IF EXISTS "Public can view banner files" ON storage.objects;
-CREATE POLICY "Public can view banner files"
-ON storage.objects FOR SELECT
-USING (bucket_id = 'site-banners');
+            <div>
+              <label>Service</label>
+              <select id="service" required>
+                <option value="">Select service</option>
+                <option>Graphic Design</option>
+                <option>Video Editing</option>
+                <option>Excel & Data Management</option>
+                <option>Thesis & Research Assistance</option>
+                <option>Writing & Proofreading</option>
+                <option>Virtual Assistance</option>
+                <option>Bookkeeping</option>
+                <option>ESL Teaching & English Tutoring</option>
+              </select>
+            </div>
 
--- ADMIN CAN UPLOAD, UPDATE AND DELETE
-DROP POLICY IF EXISTS "Admin manages credentials files" ON storage.objects;
-CREATE POLICY "Admin manages credentials files"
-ON storage.objects FOR ALL
-TO authenticated
-USING (
-    bucket_id = 'credentials-files'
-    AND auth.uid() = '4d0b1788-a766-4485-8b9f-2fb2dbf510ff'::uuid
-)
-WITH CHECK (
-    bucket_id = 'credentials-files'
-    AND auth.uid() = '4d0b1788-a766-4485-8b9f-2fb2dbf510ff'::uuid
-);
+            <div>
+              <label>Rating</label>
+              <select id="rating" required>
+                <option value="5">5 Stars</option>
+                <option value="4">4 Stars</option>
+                <option value="3">3 Stars</option>
+                <option value="2">2 Stars</option>
+                <option value="1">1 Star</option>
+              </select>
+            </div>
 
-DROP POLICY IF EXISTS "Admin manages service cover files" ON storage.objects;
-CREATE POLICY "Admin manages service cover files"
-ON storage.objects FOR ALL
-TO authenticated
-USING (
-    bucket_id = 'service-covers'
-    AND auth.uid() = '4d0b1788-a766-4485-8b9f-2fb2dbf510ff'::uuid
-)
-WITH CHECK (
-    bucket_id = 'service-covers'
-    AND auth.uid() = '4d0b1788-a766-4485-8b9f-2fb2dbf510ff'::uuid
-);
+            <div>
+              <label>Feedback Screenshot</label>
+              <input id="image" type="file" accept="image/png,image/jpeg,image/webp">
+            </div>
 
-DROP POLICY IF EXISTS "Admin manages banner files" ON storage.objects;
-CREATE POLICY "Admin manages banner files"
-ON storage.objects FOR ALL
-TO authenticated
-USING (
-    bucket_id = 'site-banners'
-    AND auth.uid() = '4d0b1788-a766-4485-8b9f-2fb2dbf510ff'::uuid
-)
-WITH CHECK (
-    bucket_id = 'site-banners'
-    AND auth.uid() = '4d0b1788-a766-4485-8b9f-2fb2dbf510ff'::uuid
-);
+            <div class="wide">
+              <label>Written Feedback</label>
+              <textarea id="feedback" rows="5" maxlength="3000" placeholder="Enter client feedback..."></textarea>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn" type="submit">Save Feedback</button>
+            <button class="btn secondary" type="button" id="cancelForm">Cancel</button>
+          </div>
+          <p id="formError" class="error"></p>
+        </form>
+      </div>
+
+      <div id="reviewList"></div>
+    </section>
+
+    <!-- FEEDBACK GALLERY -->
+    <section id="gallery" class="section">
+      <h1>Feedback Gallery</h1>
+      <p class="sub">Screenshots attached to your saved testimonials appear here.</p>
+      <div id="galleryList"></div>
+    </section>
+
+    <!-- CREDENTIALS -->
+    <section id="credentials" class="section">
+      <div class="toolbar">
+        <div>
+          <h1>Credentials Manager</h1>
+          <p class="sub">Upload and manage your certificates and credentials.</p>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:22px">
+        <h2 id="credentialFormHeading">Add Credential</h2>
+        <form id="credentialForm">
+          <input type="hidden" id="credentialId">
+
+          <div class="form-grid">
+            <div>
+              <label>Credential / Certificate Title</label>
+              <input id="credentialTitle" required maxlength="180" placeholder="e.g. Certified Grammarian">
+            </div>
+            <div>
+              <label>Issuing Organization</label>
+              <input id="credentialIssuer" maxlength="180" placeholder="Organization or institution">
+            </div>
+            <div>
+              <label>Date Issued</label>
+              <input id="credentialDate" type="date">
+            </div>
+            <div>
+              <label>Certificate File</label>
+              <input id="credentialFile" type="file" accept="image/png,image/jpeg,image/webp,application/pdf">
+              <p class="help">Accepted: JPG, PNG, WebP, or PDF. Maximum 10 MB.</p>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn" type="submit">Save Credential</button>
+            <button class="btn secondary" type="button" id="cancelCredential">Cancel</button>
+          </div>
+          <p id="credentialError" class="error"></p>
+        </form>
+      </div>
+
+      <div id="credentialList" class="item-grid"></div>
+    </section>
+
+    <!-- SERVICE COVERS -->
+    <section id="covers" class="section">
+      <h1>Service Cover Manager</h1>
+      <p class="sub">Upload or replace the cover image for each service on your website.</p>
+
+      <div class="panel" style="margin:20px 0">
+        <h2>Upload Service Cover</h2>
+        <form id="coverForm">
+          <label>Select Service</label>
+          <select id="coverService" required>
+            <option value="">Choose a service</option>
+            <option>Graphic Design</option>
+            <option>Video Editing</option>
+            <option>Excel & Data Management</option>
+            <option>Thesis & Research Assistance</option>
+            <option>Writing & Proofreading</option>
+            <option>Virtual Assistance</option>
+            <option>Bookkeeping</option>
+            <option>ESL Teaching & English Tutoring</option>
+          </select>
+
+          <label>Cover Image</label>
+          <input id="coverFile" type="file" accept="image/png,image/jpeg,image/webp" required>
+          <p class="help">Use JPG, PNG, or WebP. Maximum 5 MB.</p>
+
+          <div id="coverPreview" class="preview-box hidden"></div>
+
+          <div class="actions">
+            <button class="btn" type="submit">Save Service Cover</button>
+            <button class="btn secondary" type="button" id="clearCover">Clear</button>
+          </div>
+          <p id="coverError" class="error"></p>
+        </form>
+      </div>
+
+      <div id="coverList" class="item-grid"></div>
+    </section>
+
+    <!-- WEBSITE BANNER -->
+    <section id="banner" class="section">
+      <h1>Website Banner Manager</h1>
+      <p class="sub">Manage the main banner media displayed on your public website.</p>
+
+      <div class="panel" style="margin:20px 0">
+        <h2>Upload Website Banner</h2>
+        <form id="bannerForm">
+          <input type="hidden" id="bannerId">
+
+          <label>Banner Media</label>
+          <input id="bannerFile" type="file" accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm" required>
+          <p class="help">Accepted: JPG, PNG, WebP, GIF, MP4, WebM. Maximum 25 MB.</p>
+
+          <label>Media Position</label>
+          <select id="bannerPosition">
+            <option value="center">Center</option>
+            <option value="top">Top</option>
+            <option value="bottom">Bottom</option>
+            <option value="left">Left</option>
+            <option value="right">Right</option>
+          </select>
+
+          <label>Overlay Opacity</label>
+          <select id="bannerOverlay">
+            <option value="0">0% (No overlay)</option>
+            <option value="0.15">15%</option>
+            <option value="0.25">25%</option>
+            <option value="0.35" selected>35%</option>
+            <option value="0.50">50%</option>
+            <option value="0.65">65%</option>
+            <option value="0.75">75%</option>
+          </select>
+
+          <div id="bannerPreview" class="preview-box hidden"></div>
+
+          <div class="actions">
+            <button class="btn" type="submit">Save Banner</button>
+            <button class="btn secondary" type="button" id="clearBanner">Clear</button>
+          </div>
+          <p id="bannerError" class="error"></p>
+        </form>
+      </div>
+
+      <div id="bannerList" class="item-grid"></div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+const SUPABASE_URL = "https://hjaznphuebqobadwevxm.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Me4xlb6b_1L2Nw51-aexMA_y1FbJTpn";
+const ADMIN_UID = "4d0b1788-a766-4485-8b9f-2fb2dbf510ff";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentReviews = [];
+let credentials = [];
+let covers = [];
+let banners = [];
+
+const SERVICES = [
+  "Graphic Design",
+  "Video Editing",
+  "Excel & Data Management",
+  "Thesis & Research Assistance",
+  "Writing & Proofreading",
+  "Virtual Assistance",
+  "Bookkeeping",
+  "ESL Teaching & English Tutoring"
+];
+
+const $ = id => document.getElementById(id);
+
+const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+}[c]));
+
+function showError(id, message) {
+  $(id).textContent = message || "";
+}
+
+function safeFileName(name) {
+  return name.replace(/[^a-zA-Z0-9._-]/g, "_");
+}
+
+function publicFileURL(bucket, path) {
+  return db.storage.from(bucket).getPublicUrl(path).data.publicUrl;
+}
+
+function mediaMarkup(bucket, path, type) {
+  const url = publicFileURL(bucket, path);
+  if (type === "application/pdf" || path.toLowerCase().endsWith(".pdf")) {
+    return `<p><a href="${escapeHTML(url)}" target="_blank" rel="noopener" style="color:#C5CEDA">View PDF certificate</a></p>`;
+  }
+  if (type && type.startsWith("video/")) {
+    return `<video controls src="${escapeHTML(url)}"></video>`;
+  }
+  return `<img src="${escapeHTML(url)}" alt="Uploaded media">`;
+}
+
+async function uploadFile(bucket, file, maxSize, allowedTypes) {
+  if (!file) throw new Error("Please select a file.");
+  if (file.size > maxSize) throw new Error("File is larger than the allowed size.");
+  if (!allowedTypes.includes(file.type)) throw new Error("This file type is not supported.");
+
+  const path = crypto.randomUUID() + "-" + safeFileName(file.name);
+  const {error} = await db.storage.from(bucket).upload(path, file, {
+    contentType:file.type,
+    upsert:false
+  });
+
+  if (error) throw error;
+  return path;
+}
+
+async function removeFile(bucket, path) {
+  if (!path) return;
+  const {error} = await db.storage.from(bucket).remove([path]);
+  if (error) console.warn("File removal warning:", error.message);
+}
+
+function showLogin() {
+  $("loginScreen").classList.remove("hidden");
+  $("dashboard").classList.add("hidden");
+}
+
+async function checkSession() {
+  const {data:{session}} = await db.auth.getSession();
+  if (session) await authorize(session);
+  else showLogin();
+}
+
+async function authorize(session) {
+  if (!session || session.user.id !== ADMIN_UID) {
+    await db.auth.signOut();
+    showLogin();
+    showError("loginError","This account is not authorized.");
+    return;
+  }
+
+  $("loginScreen").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+
+  await Promise.all([
+    loadReviews(),
+    loadCredentials(),
+    loadCovers(),
+    loadBanners()
+  ]);
+}
+
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  showError("loginError","");
+
+  const {data,error} = await db.auth.signInWithPassword({
+    email:$("email").value.trim(),
+    password:$("password").value
+  });
+
+  if (error) return showError("loginError",error.message);
+  await authorize(data.session);
+});
+
+$("logout").addEventListener("click", async () => {
+  await db.auth.signOut();
+  showLogin();
+});
+
+db.auth.onAuthStateChange((event) => {
+  if (event === "SIGNED_OUT") showLogin();
+});
+
+document.querySelectorAll("[data-section]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll("[data-section]").forEach(b=>b.classList.remove("active"));
+    document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+    button.classList.add("active");
+    $(button.dataset.section).classList.add("active");
+  });
+});
+
+/* ======================================
+   TESTIMONIALS
+====================================== */
+
+async function loadReviews() {
+  const {data,error} = await db.from("testimonials")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if (error) {
+    $("reviewList").textContent = "Unable to load testimonials: " + error.message;
+    return;
+  }
+
+  currentReviews = data || [];
+
+  $("totalCount").textContent = currentReviews.length;
+  $("publishedCount").textContent = currentReviews.filter(r=>r.is_published).length;
+  $("pendingCount").textContent = currentReviews.filter(r=>!r.is_published).length;
+
+  renderReviews();
+}
+
+function renderReviews() {
+  $("reviewList").innerHTML = currentReviews.length
+    ? currentReviews.map(r => `
+      <article class="review">
+        <div class="review-head">
+          <div>
+            <strong>${escapeHTML(r.client_name)}</strong><br>
+            <small>${escapeHTML(r.service)} · ${"★".repeat(Number(r.rating)||0)}</small>
+          </div>
+          <span class="status">${r.is_published ? "PUBLISHED" : "UNPUBLISHED"}</span>
+        </div>
+        <p>${escapeHTML(r.feedback || "")}</p>
+        ${r.image_url ? `<img data-review-image="${escapeHTML(r.image_url)}" alt="Feedback screenshot">` : ""}
+        <div class="actions">
+          <button class="btn secondary" data-edit-review="${r.id}">Edit</button>
+          <button class="btn secondary" data-toggle-review="${r.id}">${r.is_published ? "Unpublish" : "Publish"}</button>
+          <button class="btn danger" data-delete-review="${r.id}">Delete</button>
+        </div>
+      </article>
+    `).join("")
+    : '<p class="empty">No feedback entries yet.</p>';
+
+  const gallery = currentReviews.filter(r=>r.image_url);
+
+  $("galleryList").innerHTML = gallery.length
+    ? gallery.map(r=>`
+      <article class="review">
+        <strong>${escapeHTML(r.client_name)}</strong> · ${escapeHTML(r.service)}
+        <p class="sub">${r.is_published ? "Published" : "Unpublished"}</p>
+        <img data-gallery-image="${escapeHTML(r.image_url)}" alt="Feedback screenshot">
+      </article>
+    `).join("")
+    : '<p class="empty">No feedback screenshots uploaded yet.</p>';
+
+  document.querySelectorAll("[data-review-image],[data-gallery-image]").forEach(async img => {
+    const path = img.dataset.reviewImage || img.dataset.galleryImage;
+    const {data,error} = await db.storage.from("feedback-images").createSignedUrl(path,3600);
+    if (!error && data) img.src = data.signedUrl;
+  });
+}
+
+$("newReview").addEventListener("click", () => {
+  $("reviewForm").reset();
+  $("reviewId").value = "";
+  $("formHeading").textContent = "Add New Feedback";
+  showError("formError","");
+  $("reviewFormPanel").classList.remove("hidden");
+});
+
+$("cancelForm").addEventListener("click", () => {
+  $("reviewFormPanel").classList.add("hidden");
+});
+
+$("reviewList").addEventListener("click", async e => {
+  const edit = e.target.closest("[data-edit-review]")?.dataset.editReview;
+  const toggle = e.target.closest("[data-toggle-review]")?.dataset.toggleReview;
+  const del = e.target.closest("[data-delete-review]")?.dataset.deleteReview;
+
+  if (edit) {
+    const r = currentReviews.find(x=>x.id===edit);
+    if (!r) return;
+
+    $("reviewId").value = r.id;
+    $("clientName").value = r.client_name;
+    $("service").value = r.service;
+    $("rating").value = r.rating;
+    $("feedback").value = r.feedback || "";
+    $("formHeading").textContent = "Edit Feedback";
+    $("reviewFormPanel").classList.remove("hidden");
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  if (toggle) {
+    const r = currentReviews.find(x=>x.id===toggle);
+    if (!r) return;
+
+    const {error} = await db.from("testimonials").update({
+      is_published:!r.is_published,
+      updated_at:new Date().toISOString()
+    }).eq("id",toggle);
+
+    if (error) alert(error.message);
+    else await loadReviews();
+  }
+
+  if (del && confirm("Delete this feedback permanently?")) {
+    const r = currentReviews.find(x=>x.id===del);
+    if (r?.image_url) await removeFile("feedback-images",r.image_url);
+
+    const {error} = await db.from("testimonials").delete().eq("id",del);
+    if (error) alert(error.message);
+    else await loadReviews();
+  }
+});
+
+$("reviewForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  showError("formError","");
+
+  const id = $("reviewId").value;
+  const payload = {
+    client_name:$("clientName").value.trim(),
+    service:$("service").value,
+    rating:Number($("rating").value),
+    feedback:$("feedback").value.trim(),
+    updated_at:new Date().toISOString()
+  };
+
+  const file = $("image").files[0];
+
+  try {
+    if (file) {
+      payload.image_url = await uploadFile(
+        "feedback-images",
+        file,
+        5*1024*1024,
+        ["image/jpeg","image/png","image/webp"]
+      );
+    }
+  } catch (error) {
+    return showError("formError",error.message);
+  }
+
+  const result = id
+    ? await db.from("testimonials").update(payload).eq("id",id)
+    : await db.from("testimonials").insert(payload);
+
+  if (result.error) return showError("formError",result.error.message);
+
+  $("reviewForm").reset();
+  $("reviewId").value = "";
+  $("reviewFormPanel").classList.add("hidden");
+  await loadReviews();
+});
+
+/* ======================================
+   CREDENTIALS MANAGER
+====================================== */
+
+async function loadCredentials() {
+  const {data,error} = await db.from("credentials")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if (error) {
+    $("credentialList").innerHTML = `<p class="error">Unable to load credentials: ${escapeHTML(error.message)}</p>`;
+    return;
+  }
+
+  credentials = data || [];
+  $("credentialCount").textContent = credentials.length;
+  renderCredentials();
+}
+
+function renderCredentials() {
+  $("credentialList").innerHTML = credentials.length
+    ? credentials.map(c=>`
+      <article class="item-card">
+        <h3>${escapeHTML(c.title)}</h3>
+        <p>${escapeHTML(c.issuer || "No issuing organization")}</p>
+        <p>${c.issued_date ? "Issued: " + escapeHTML(c.issued_date) : "Date not specified"}</p>
+        <p class="status">${c.is_published ? "PUBLISHED" : "UNPUBLISHED"}</p>
+        ${mediaMarkup("credentials-files",c.file_path,c.file_type)}
+        <div class="actions">
+          <button class="btn secondary" data-edit-credential="${c.id}">Edit</button>
+          <button class="btn secondary" data-toggle-credential="${c.id}">${c.is_published ? "Unpublish" : "Publish"}</button>
+          <button class="btn danger" data-delete-credential="${c.id}">Delete</button>
+        </div>
+      </article>
+    `).join("")
+    : '<p class="empty">No credentials uploaded yet.</p>';
+}
+
+$("credentialForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  showError("credentialError","");
+
+  const id = $("credentialId").value;
+  const file = $("credentialFile").files[0];
+  const existing = credentials.find(c=>c.id===id);
+
+  try {
+    let filePath = existing?.file_path;
+    let fileType = existing?.file_type;
+
+    if (file) {
+      const newPath = await uploadFile(
+        "credentials-files",
+        file,
+        10*1024*1024,
+        ["image/jpeg","image/png","image/webp","application/pdf"]
+      );
+      filePath = newPath;
+      fileType = file.type;
+    }
+
+    if (!filePath) {
+      return showError("credentialError","Please upload a certificate file.");
+    }
+
+    const payload = {
+      title:$("credentialTitle").value.trim(),
+      issuer:$("credentialIssuer").value.trim(),
+      issued_date:$("credentialDate").value || null,
+      file_path:filePath,
+      file_type:fileType,
+      updated_at:new Date().toISOString()
+    };
+
+    const result = id
+      ? await db.from("credentials").update(payload).eq("id",id)
+      : await db.from("credentials").insert(payload);
+
+    if (result.error) {
+      if (file && filePath && filePath !== existing?.file_path) {
+        await removeFile("credentials-files",filePath);
+      }
+      throw result.error;
+    }
+
+    if (file && existing?.file_path) {
+      await removeFile("credentials-files",existing.file_path);
+    }
+
+    $("credentialForm").reset();
+    $("credentialId").value = "";
+    $("credentialFormHeading").textContent = "Add Credential";
+    await loadCredentials();
+
+  } catch(error) {
+    showError("credentialError",error.message);
+  }
+});
+
+$("cancelCredential").addEventListener("click",()=>{
+  $("credentialForm").reset();
+  $("credentialId").value = "";
+  $("credentialFormHeading").textContent = "Add Credential";
+  showError("credentialError","");
+});
+
+$("credentialList").addEventListener("click",async e=>{
+  const edit = e.target.closest("[data-edit-credential]")?.dataset.editCredential;
+  const toggle = e.target.closest("[data-toggle-credential]")?.dataset.toggleCredential;
+  const del = e.target.closest("[data-delete-credential]")?.dataset.deleteCredential;
+
+  if (edit) {
+    const c = credentials.find(x=>x.id===edit);
+    if (!c) return;
+
+    $("credentialId").value = c.id;
+    $("credentialTitle").value = c.title;
+    $("credentialIssuer").value = c.issuer || "";
+    $("credentialDate").value = c.issued_date || "";
+    $("credentialFormHeading").textContent = "Edit Credential";
+    $("credentials").scrollIntoView({behavior:"smooth"});
+  }
+
+  if (toggle) {
+    const c = credentials.find(x=>x.id===toggle);
+    const {error} = await db.from("credentials").update({
+      is_published:!c.is_published,
+      updated_at:new Date().toISOString()
+    }).eq("id",toggle);
+
+    if (error) alert(error.message);
+    else await loadCredentials();
+  }
+
+  if (del && confirm("Delete this credential permanently?")) {
+    const c = credentials.find(x=>x.id===del);
+    const {error} = await db.from("credentials").delete().eq("id",del);
+
+    if (error) alert(error.message);
+    else {
+      await removeFile("credentials-files",c?.file_path);
+      await loadCredentials();
+    }
+  }
+});
+
+/* ======================================
+   SERVICE COVER MANAGER
+====================================== */
+
+async function loadCovers() {
+  const {data,error} = await db.from("service_covers")
+    .select("*")
+    .order("service");
+
+  if (error) {
+    $("coverList").innerHTML = `<p class="error">Unable to load service covers: ${escapeHTML(error.message)}</p>`;
+    return;
+  }
+
+  covers = data || [];
+  $("coverCount").textContent = covers.length;
+  renderCovers();
+}
+
+function renderCovers() {
+  $("coverList").innerHTML = covers.length
+    ? covers.map(c=>`
+      <article class="item-card">
+        <h3>${escapeHTML(c.service)}</h3>
+        <p class="status">${c.is_published ? "PUBLISHED" : "UNPUBLISHED"}</p>
+        ${mediaMarkup("service-covers",c.image_path,"image")}
+        <div class="actions">
+          <button class="btn secondary" data-select-cover="${escapeHTML(c.service)}">Replace</button>
+          <button class="btn secondary" data-toggle-cover="${c.id}">${c.is_published ? "Unpublish" : "Publish"}</button>
+          <button class="btn danger" data-delete-cover="${c.id}">Delete</button>
+        </div>
+      </article>
+    `).join("")
+    : '<p class="empty">No service covers uploaded yet.</p>';
+}
+
+$("coverFile").addEventListener("change",()=>{
+  const file = $("coverFile").files[0];
+  if (!file) {
+    $("coverPreview").classList.add("hidden");
+    return;
+  }
+
+  if (!["image/jpeg","image/png","image/webp"].includes(file.type)) {
+    showError("coverError","Use JPG, PNG, or WebP images only.");
+    $("coverFile").value = "";
+    return;
+  }
+
+  const url = URL.createObjectURL(file);
+  $("coverPreview").innerHTML = `<p class="sub">Image preview</p><img class="preview-media" src="${url}" alt="Cover preview">`;
+  $("coverPreview").classList.remove("hidden");
+  showError("coverError","");
+});
+
+$("coverForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  showError("coverError","");
+
+  const service = $("coverService").value;
+  const file = $("coverFile").files[0];
+
+  try {
+    if (!SERVICES.includes(service)) throw new Error("Please select a valid service.");
+
+    const existing = covers.find(c=>c.service===service);
+    const newPath = await uploadFile(
+      "service-covers",
+      file,
+      5*1024*1024,
+      ["image/jpeg","image/png","image/webp"]
+    );
+
+    const payload = {
+      service,
+      image_path:newPath,
+      is_published:existing ? existing.is_published : false,
+      updated_at:new Date().toISOString()
+    };
+
+    const result = existing
+      ? await db.from("service_covers").update(payload).eq("id",existing.id)
+      : await db.from("service_covers").insert(payload);
+
+    if (result.error) {
+      await removeFile("service-covers",newPath);
+      throw result.error;
+    }
+
+    if (existing?.image_path) await removeFile("service-covers",existing.image_path);
+
+    $("coverForm").reset();
+    $("coverPreview").classList.add("hidden");
+    await loadCovers();
+
+  } catch(error) {
+    showError("coverError",error.message);
+  }
+});
+
+$("clearCover").addEventListener("click",()=>{
+  $("coverForm").reset();
+  $("coverPreview").classList.add("hidden");
+  showError("coverError","");
+});
+
+$("coverList").addEventListener("click",async e=>{
+  const select = e.target.closest("[data-select-cover]")?.dataset.selectCover;
+  const toggle = e.target.closest("[data-toggle-cover]")?.dataset.toggleCover;
+  const del = e.target.closest("[data-delete-cover]")?.dataset.deleteCover;
+
+  if (select) {
+    $("coverService").value = select;
+    $("covers").scrollIntoView({behavior:"smooth"});
+    $("coverFile").click();
+  }
+
+  if (toggle) {
+    const c = covers.find(x=>x.id===toggle);
+    const {error} = await db.from("service_covers").update({
+      is_published:!c.is_published,
+      updated_at:new Date().toISOString()
+    }).eq("id",toggle);
+
+    if (error) alert(error.message);
+    else await loadCovers();
+  }
+
+  if (del && confirm("Delete this service cover?")) {
+    const c = covers.find(x=>x.id===del);
+    const {error} = await db.from("service_covers").delete().eq("id",del);
+
+    if (error) alert(error.message);
+    else {
+      await removeFile("service-covers",c?.image_path);
+      await loadCovers();
+    }
+  }
+});
+
+/* ======================================
+   WEBSITE BANNER MANAGER
+====================================== */
+
+async function loadBanners() {
+  const {data,error} = await db.from("site_banner")
+    .select("*")
+    .order("updated_at",{ascending:false});
+
+  if (error) {
+    $("bannerList").innerHTML = `<p class="error">Unable to load banners: ${escapeHTML(error.message)}</p>`;
+    return;
+  }
+
+  banners = data || [];
+  $("bannerCount").textContent = banners.length;
+  renderBanners();
+}
+
+function renderBanners() {
+  $("bannerList").innerHTML = banners.length
+    ? banners.map(b=>`
+      <article class="item-card">
+        <h3>Website Banner</h3>
+        <p>Position: ${escapeHTML(b.position || "center")}</p>
+        <p>Overlay: ${Math.round(Number(b.overlay_opacity || 0)*100)}%</p>
+        <p class="status">${b.is_published ? "PUBLISHED" : "UNPUBLISHED"}</p>
+        ${mediaMarkup("site-banners",b.media_path,b.media_type)}
+        <div class="actions">
+          <button class="btn secondary" data-toggle-banner="${b.id}">${b.is_published ? "Unpublish" : "Publish"}</button>
+          <button class="btn danger" data-delete-banner="${b.id}">Delete</button>
+        </div>
+      </article>
+    `).join("")
+    : '<p class="empty">No website banner uploaded yet.</p>';
+}
+
+$("bannerFile").addEventListener("change",()=>{
+  const file = $("bannerFile").files[0];
+  if (!file) {
+    $("bannerPreview").classList.add("hidden");
+    return;
+  }
+
+  const allowed = ["image/jpeg","image/png","image/webp","image/gif","video/mp4","video/webm"];
+  if (!allowed.includes(file.type)) {
+    showError("bannerError","Use JPG, PNG, WebP, GIF, MP4, or WebM.");
+    $("bannerFile").value = "";
+    return;
+  }
+
+  const url = URL.createObjectURL(file);
+  $("bannerPreview").innerHTML = file.type.startsWith("video/")
+    ? `<p class="sub">Video preview</p><video class="preview-media" controls src="${url}"></video>`
+    : `<p class="sub">Image preview</p><img class="preview-media" src="${url}" alt="Banner preview">`;
+
+  $("bannerPreview").classList.remove("hidden");
+  showError("bannerError","");
+});
+
+$("bannerForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  showError("bannerError","");
+
+  const file = $("bannerFile").files[0];
+
+  try {
+    const newPath = await uploadFile(
+      "site-banners",
+      file,
+      25*1024*1024,
+      ["image/jpeg","image/png","image/webp","image/gif","video/mp4","video/webm"]
+    );
+
+    const payload = {
+      media_path:newPath,
+      media_type:file.type,
+      position:$("bannerPosition").value,
+      overlay_opacity:Number($("bannerOverlay").value),
+      is_published:false,
+      updated_at:new Date().toISOString()
+    };
+
+    const {error} = await db.from("site_banner").insert(payload);
+
+    if (error) {
+      await removeFile("site-banners",newPath);
+      throw error;
+    }
+
+    $("bannerForm").reset();
+    $("bannerPreview").classList.add("hidden");
+    await loadBanners();
+
+  } catch(error) {
+    showError("bannerError",error.message);
+  }
+});
+
+$("clearBanner").addEventListener("click",()=>{
+  $("bannerForm").reset();
+  $("bannerPreview").classList.add("hidden");
+  showError("bannerError","");
+});
+
+$("bannerList").addEventListener("click",async e=>{
+  const toggle = e.target.closest("[data-toggle-banner]")?.dataset.toggleBanner;
+  const del = e.target.closest("[data-delete-banner]")?.dataset.deleteBanner;
+
+  if (toggle) {
+    const b = banners.find(x=>x.id===toggle);
+    const {error} = await db.from("site_banner").update({
+      is_published:!b.is_published,
+      updated_at:new Date().toISOString()
+    }).eq("id",toggle);
+
+    if (error) alert(error.message);
+    else await loadBanners();
+  }
+
+  if (del && confirm("Delete this banner permanently?")) {
+    const b = banners.find(x=>x.id===del);
+    const {error} = await db.from("site_banner").delete().eq("id",del);
+
+    if (error) alert(error.message);
+    else {
+      await removeFile("site-banners",b?.media_path);
+      await loadBanners();
+    }
+  }
+});
+
+/* ======================================
+   INITIALIZATION
+====================================== */
+
+checkSession();
+</script>
+</body>
+</html>
