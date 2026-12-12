@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -123,10 +122,14 @@ label{font-size:13px;color:var(--silver)}
             <div><label>Service</label>
               <select id="service" required>
                 <option value="">Select service</option>
-                <option>Graphic Design</option><option>Video Editing</option>
-                <option>Excel & Data Management</option><option>Thesis & Research Assistance</option>
-                <option>Writing & Proofreading</option><option>Virtual Assistance</option>
+                <option>Graphic Design</option>
+                <option>Video Editing</option>
+                <option>Excel & Data Management</option>
+                <option>Thesis & Research Assistance</option>
+                <option>Writing & Proofreading</option>
+                <option>Virtual Assistance</option>
                 <option>Bookkeeping</option>
+                <option>ESL Teaching & English Tutoring</option>
               </select>
             </div>
             <div><label>Rating</label>
@@ -280,6 +283,7 @@ $("reviewList").addEventListener("click", async e => {
   const edit = e.target.dataset.edit;
   const toggle = e.target.dataset.toggle;
   const del = e.target.dataset.delete;
+
   if (edit) {
     const r = currentReviews.find(x=>x.id===edit);
     if (!r) return;
@@ -291,6 +295,7 @@ $("reviewList").addEventListener("click", async e => {
     $("formHeading").textContent="Edit Feedback";
     $("reviewFormPanel").classList.remove("hidden");
   }
+
   if (toggle) {
     const r=currentReviews.find(x=>x.id===toggle);
     const {error}=await db.from("testimonials").update({
@@ -298,6 +303,7 @@ $("reviewList").addEventListener("click", async e => {
     }).eq("id",toggle);
     if (error) alert(error.message); else await loadReviews();
   }
+
   if (del && confirm("Delete this feedback permanently?")) {
     const r=currentReviews.find(x=>x.id===del);
     if (r?.image_url) await db.storage.from("feedback-images").remove([r.image_url]);
@@ -317,19 +323,25 @@ $("reviewForm").addEventListener("submit", async e => {
     feedback:$("feedback").value.trim(),
     updated_at:new Date().toISOString()
   };
+
   const file=$("image").files[0];
+
   if (file) {
     if (file.size > 5*1024*1024) return showError("formError","Image must be 5 MB or smaller.");
     if (!["image/jpeg","image/png","image/webp"].includes(file.type)) return showError("formError","Use JPG, PNG, or WebP images only.");
+
     const path=crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
     const {error:uploadError}=await db.storage.from("feedback-images").upload(path,file,{contentType:file.type});
     if (uploadError) return showError("formError",uploadError.message);
     payload.image_url=path;
   }
+
   const result=id
     ? await db.from("testimonials").update(payload).eq("id",id)
     : await db.from("testimonials").insert(payload);
+
   if (result.error) return showError("formError",result.error.message);
+
   $("reviewForm").reset();
   $("reviewFormPanel").classList.add("hidden");
   await loadReviews();
